@@ -1,0 +1,71 @@
+---
+import 'katex/dist/katex.min.css';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('pages')).map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { title, description, date, repo, parent } = page.data;
+const { Content } = await render(page);
+---
+<Base title={`${title} | Alex Laut`} description={description ?? `${title}, notes by Alex Laut.`}>
+  <header class="top wrap">
+    <a class="wordmark" href="/">Alex Laut</a>
+    <nav aria-label="Site">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="/yolo">YOLO</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <article>
+      {parent && <p class="up"><a href={`/${parent}`}>{parent}</a></p>}
+      <h1>{title}</h1>
+      <p class="meta">
+        {date && <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>}
+        {repo && <a href={repo}>Source on GitHub</a>}
+      </p>
+      <Content />
+    </article>
+  </main>
+</Base>
+
+<style is:global>
+  article { max-width: 46rem; margin: auto; padding-block: 2.5rem 4rem; }
+  article h1 { font-size: clamp(2rem, 5vw, 3rem); }
+  article h2 { font-size: 1.6rem; margin: 3rem 0 .75rem; }
+  article h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  .up { margin: 0 0 .5rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 2rem; color: var(--ink-2); }
+  article img { margin: 1.5rem auto; height: auto; background: #fff; padding: .5rem; border: 1px solid var(--frame); }
+  .katex-display { overflow: auto hidden; padding-block: .25rem; }
+  article :not(.katex-display) > .katex { white-space: normal; }
+  article pre { overflow-x: auto; padding: 1rem; font: .875rem/1.55 var(--font-mono); }
+  article :not(pre) > code { font: .9em var(--font-mono); }
+  article details { border: 1px solid var(--line); background: var(--surface); padding: .5rem 1rem; margin-block: 1rem; }
+  summary { cursor: pointer; font-weight: 600; padding-block: .35rem; }
+  article table { display: block; position: relative; overflow-x: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-block: 1.25rem; }
+  article th, article td { padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+
+  .dca { --cu: var(--copper); --mut: var(--ink-2); --blue: #1d5b8f; margin-block: 1.5rem; background: var(--surface); border: 1px solid var(--frame); padding: 1rem; font-family: var(--font-display); }
+  @media (prefers-color-scheme: dark) { .dca { --blue: #7dbbea; } }
+  .dca .k { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .6rem; }
+  .dca .k span { display: block; font-size: .8125rem; color: var(--ink-2); }
+  .dca .k b { font-size: clamp(1rem, 4.2vw, 1.7rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .dca canvas { display: block; width: 100%; height: 380px; margin-block: .75rem; touch-action: pan-y; }
+  .dca .c { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .dca button, .dca input[type='number'] { font: 600 1rem var(--font-display); min-height: 44px; padding-inline: .9rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); }
+  .dca button { cursor: pointer; }
+  .dca button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .dca input[type='number'] { width: 6.5rem; }
+  .dca input[type='range'] { flex: 1 1 10rem; height: 44px; accent-color: var(--copper); }
+</style>
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .wordmark { font: 700 1.125rem var(--font-display); color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { font: .8125rem var(--font-mono); text-decoration: none; color: var(--ink-2); padding-block: .5rem; }
+  nav a:hover { color: var(--copper); }
+</style>
