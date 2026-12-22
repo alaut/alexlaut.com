@@ -14,6 +14,9 @@ npm run preview  # preview the production build
 ## Structure
 
 - `src/pages/index.astro` — the single-page site (content arrays at the top of the file)
+- `src/content/pages/` — projects and notes in Markdown + LaTeX; the file path is the URL, matching the former alaut.github.io addresses
+- `src/pages/[...slug].astro` — layout for those pages
 - `src/layouts/Base.astro` — head, fonts, and design tokens (light/dark)
 - `src/components/Figure.astro` — journal-style captioned figures
+- `public/_redirects` — old Google Sites paths
 - `public/images/` — photos and simulation figures
