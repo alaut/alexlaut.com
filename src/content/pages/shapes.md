@@ -2,9 +2,10 @@
 title: 'Quasi-Elliptical Shapes'
 kind: 'note'
 date: 2021-03-10
+description: 'Implicit and parametric equations of the ellipse, a cubic egg-shaped oval, and the superellipse.'
 ---
 
-Sometimes it is convenient to be able to parametrically define closed loops with more features than a circle or an ellipse. Here are some additional examples.
+This note gives the ellipse and two closed curves that extend it by one shape parameter each. Each curve is given in implicit form, in parametric form, and as NumPy code. All curves are centred at the origin with semi-axes $a$ along $x$ and $b$ along $y$. The parameter $\theta \in [0, 2\pi)$ traverses each curve once counterclockwise; it equals the polar angle of the point only for a circle. The code assumes `import numpy as np` and an array `th` of parameter values.
 
 ## Ellipse
 
@@ -12,7 +13,7 @@ $$
 \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
 $$
 
-or:
+The parametric form
 
 $$
 \begin{aligned}
@@ -21,6 +22,8 @@ y &= b\sin\theta
 \end{aligned}
 $$
 
+satisfies the implicit form identically; $\theta$ is the eccentric anomaly.
+
 ```python
 x = a*np.cos(th)
 y = b*np.sin(th)
@@ -28,11 +31,25 @@ y = b*np.sin(th)
 
 ## Oval
 
+Scaling the half-height of the ellipse by $\sqrt{1+kx}$ gives a cubic, egg-shaped curve:
+
+$$
+y^2 = b^2(1+kx)\left(1-\frac{x^2}{a^2}\right)
+$$
+
+or, in parametric form,
+
 $$
 \begin{aligned}
 x &= a\cos\theta\\
-y &= b\sin\theta \sqrt{1+kx}
+y &= b\sin\theta\sqrt{1+kx}
 \end{aligned}
+$$
+
+The parameter $k$ has the dimension of inverse length, and $k = 0$ recovers the ellipse. The curve is real and closed for $|k|a \le 1$. It is convex over this whole range, smooth for $|k|a < 1$, and has a corner at $x = -a\operatorname{sgn}k$ for $|k|a = 1$. The extent along $x$ remains $[-a, a]$, and the half-height at $x = 0$ remains $b$. For $k > 0$ the blunt end lies on the $+x$ side, and the half-height reaches its maximum at
+
+$$
+x^* = \frac{\sqrt{1+3k^2a^2}-1}{3k}.
 $$
 
 ```python
@@ -41,26 +58,44 @@ t = 1 + k*x
 y = b*np.sin(th)*np.sqrt(t)
 ```
 
+<figure>
+<img src="/assets/geom_oval.svg" alt="Four ovals with a equal to 3 and b equal to 2 for k times a equal to 0, 1/3, 2/3 and 1, from an ellipse to an egg with a corner at x equals minus a">
+<figcaption>
+
+**Fig. 1.** Oval for $a = 3$, $b = 2$, and $ka = 0$ (ellipse), $1/3$, $2/3$, and $1$. Dots mark the maximum half-height at $x^*$. At $ka = 1$ the curve has a corner at $x = -a$.
+
+</figcaption>
+</figure>
+
 ## Superellipse
 
+The superellipse (Lamé curve) with exponent $n > 0$ is
+
 $$
-\left(\frac{x}{a}\right)^n+\left(\frac{y}{b}\right)^n=1
+\left|\frac{x}{a}\right|^n+\left|\frac{y}{b}\right|^n=1.
 $$
 
-or:
+The absolute values extend the curve to all four quadrants for any real $n$. In parametric form,
 
 $$
 \begin{aligned}
-x &= a|\cos t|^{\frac{2}{n}}\text{sgn}(\cos t)\\
-y &= b|\sin t|^{\frac{2}{n}}\text{sgn}(\sin t)
+x &= a\,|\cos\theta|^{2/n}\operatorname{sgn}(\cos\theta)\\
+y &= b\,|\sin\theta|^{2/n}\operatorname{sgn}(\sin\theta)
 \end{aligned}
 $$
+
+Substitution gives $|x/a|^n + |y/b|^n = \cos^2\theta + \sin^2\theta = 1$. The exponent $n = 2$ recovers the ellipse, $n = 1$ gives the rhombus with vertices $(\pm a, 0)$ and $(0, \pm b)$, and $n \to \infty$ approaches the rectangle $|x| \le a$, $|y| \le b$. The curve is convex for $n \ge 1$. For $0 < n < 1$ its sides are concave; with $a = b$, $n = 2/3$ gives the astroid.
 
 ```python
 x = np.abs(np.cos(th))**(2/n)*a*np.sign(np.cos(th))
 y = np.abs(np.sin(th))**(2/n)*b*np.sign(np.sin(th))
 ```
 
-## Summary
+<figure>
+<img src="/assets/geom_superellipse.svg" alt="Five superellipses with a equal to 3 and b equal to 2 for n equal to 2/3, 1, 2, 4 and 16, from a concave astroid-like curve to a near rectangle">
+<figcaption>
 
-![Comparison of Various Polar Shapes](/assets/shapes.svg)
+**Fig. 2.** Superellipse for $a = 3$, $b = 2$, and $n = 2/3$, $1$ (rhombus), $2$ (ellipse), $4$, and $16$.
+
+</figcaption>
+</figure>

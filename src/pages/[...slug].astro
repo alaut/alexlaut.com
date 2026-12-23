@@ -40,6 +40,11 @@ const { Content } = await render(page);
   .up { margin: 0 0 .5rem; }
   .meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 2rem; color: var(--ink-2); }
   article img { margin: 1.5rem auto; height: auto; background: #fff; padding: .5rem; border: 1px solid var(--frame); }
+  article figure { margin: 1.75rem 0; }
+  article figure img { margin: 0 auto .6rem; width: 100%; max-width: 36rem; }
+  article figcaption { font: .9rem/1.45 var(--font-body); color: var(--ink-2); max-width: 36rem; margin-inline: auto; }
+  article figcaption p { margin: 0; }
+  article figcaption strong { font-weight: 600; color: var(--ink); }
   .katex-display { overflow: auto hidden; padding-block: .25rem; }
   article :not(.katex-display) > .katex { white-space: normal; }
   article pre { overflow-x: auto; padding: 1rem; font: .875rem/1.55 var(--font-mono); }
@@ -53,6 +58,7 @@ const { Content } = await render(page);
   @media (prefers-color-scheme: dark) { .dca { --blue: #7dbbea; } }
   .dca .k { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .6rem; }
   .dca .k span { display: block; font-size: .8125rem; color: var(--ink-2); }
+  .dca .u { margin: .35rem 0 0; font-size: .8125rem; color: var(--ink-2); }
   .dca .k b { font-size: clamp(1rem, 4.2vw, 1.7rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
   .dca canvas { display: block; width: 100%; height: 380px; margin-block: .75rem; touch-action: pan-y; }
   .dca .c { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }

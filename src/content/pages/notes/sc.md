@@ -1,177 +1,246 @@
 ---
 title: 'Longitudinal Space Charge Impedance'
 kind: 'note'
+description: 'Wake function and impedance, the longitudinal space-charge impedance of a round beam, and the resulting shift of the incoherent synchrotron frequency.'
 ---
 
-## Wakefields
+This note defines the longitudinal wake function and impedance, derives the space-charge impedance of a round beam in a round pipe, linearizes the induced voltage about the bunch center, and adds it to the synchrotron equation of motion. Notation and the unperturbed equations of motion are those of [Longitudinal Beam Dynamics](/notes/lbd). Quantities are in SI units. The imaginary unit is $j$, signals vary as $e^{j\omega\tau}$, and $\omega = 2\pi f$. Standard treatments are given in [1]; sign and Fourier-transform conventions differ among references.
 
-A __wake potential__ $V_W$ is defined by:
+## Wake function and impedance
 
-$$
-\mathcal{E} _{ind} = -\nabla V_W \rightarrow \Delta V_W = -\int_L\mathcal{E} _{ind}\cdot dl
-$$
-
-The __wakefunction__ is defined as the wake field gain per unit charge:
+A point charge $q_1$ travels around the ring at speed $v = \beta_sc$, and a test charge $q_2$ follows on the same path with delay $\tau$. The longitudinal wake function is the field of $q_1$ integrated along the path of $q_2$ over one turn:
 
 $$
-W(\tau) = \frac{\Delta V_w}{q} = -\frac{1}{q}\int_0^{l_{ind}} \vec{\mathcal{E}}_{ind}(s)\cdot \vec{ds}
+W(\tau) = -\frac{1}{q_1}\int_0^{C}E_z\!\left(s,\ \frac{s}{v} + \tau\right)ds
 $$
 
-The particle's energy gain due to the experienced wake potential is given by:
+Here $E_z(s, t)$ is the longitudinal field excited by $q_1$, which passes position $s$ at time $s/v$, and $C = vT_s$ is the circumference. The test charge changes energy by $\Delta E_2 = -q_1q_2W(\tau)$, so $W > 0$ means energy loss. $W$ has units of volts per coulomb.
 
-$$
-U = \Delta E = q \Delta V_W = q^2 W
-$$
-
-where:
-
-$$
-t = \frac{s}{\beta c}-\tau
-$$
-
-and our normalized charge density function is defined as:
-
-$$
-Q = \int_{-\infty}^{\infty}\lambda(\tau)d\tau  = qN_b
-$$
-
-In a bunch distribution, we must convolute our charge density to yield the total induced wake potential for a particle from all other particles:
-
-$$
-V_{ind}(\tau) = -\int_{-\infty}^{\infty}\lambda(\tau')W(\tau-\tau')d\tau' = (\lambda * W)(\tau)
-$$
-
-Our charge density $\lambda(\tau)$ and wake function $\mathcal{W}(\tau)$ can be re-written in frequency domain as bunch spectrum $S(f)$ and impedance $Z(f)$:
-
-$$
-\begin{gathered}
-S(f) = \mathcal{F}\{\lambda(\tau)\} = \int_{-\infty}^{\infty}\lambda(\tau)e^{-i\omega\tau}d\tau \\
-Z(f) = \mathcal{F}\{W(\tau)\} = \int_{-\infty}^{\infty}W(\tau)e^{-i\omega\tau}d\tau
-\end{gathered}
-$$
-
-Using fourier properties, our induced voltage in the frequency domain is:
-
-$$
-V_{ind}(\tau) = \mathcal{F}^{-1}\{S(f)Z(f)\} = -\int_{-\infty}^{\infty} S(f) Z(f) e^{i2\pi f \tau} df
-$$
-
-For harmonics $n = f/f_{rev}$:
-
-$$
-V_{ind}(\tau) = -f_{rev}\sum_{n=-\infty}^\infty S(nf_{rev})\mathcal{Z}(nf_{rev})e^{i2\pi f_{rev}\tau}
-$$
-
-## Small Amplitude Oscillations
-
-As a reminder, in normal synchrotron oscillations, we have that the particles within a bunch make quasi-elliptical orbits at the synchrotron frequency $\Omega_s = \omega_s$ in ($\Delta E- \Delta t$) phase space according to the following:
+A bunch of $N_b$ particles of charge $q$ has line density $\lambda(\tau)$, in charge per unit time, with $\int\lambda\,d\tau = qN_b$ and normalized profile $\rho(\tau) = \lambda(\tau)/(qN_b)$. By superposition, a particle at delay $\tau$ gains energy $qV_{ind}(\tau)$ per turn, with
 
 $$
 \begin{aligned}
-\Delta t &= \Delta t_0\cos(\omega_s t)\cr\cr
-\Delta E &= \Delta E_0 \sin(\omega_s t)
+V_{ind}(\tau) &= -\int_{-\infty}^{\infty}\lambda(\tau')\,W(\tau - \tau')\,d\tau'\\
+&= -(\lambda * W)(\tau) .
 \end{aligned}
 $$
 
-To model this motion as an induced voltage, we require the spectrum and impedance:
-
-$$
-V_{ind} = -qN_b\int_{-\infty}^\infty S(f)Z(f)e^{i\omega \tau}df
-$$
-
-Using the [Jacobi-Anger expansion](https://en.wikipedia.org/wiki/Jacobi%E2%80%93Anger_expansion):
-
-$$
-e^{i z\cos\theta}=J_0(z)+2\sum_{n=1}^\infty i^nJ_n(z)\cos(n\theta)
-$$
-
-and that [the Bessel functions](https://en.wikipedia.org/wiki/Bessel_function#Bessel_functions_of_the_first_kind) can be approximated for $0<z<<\sqrt{a+1}$:
-
-$$
-J_a(z) \approx \frac{1}{\Gamma(a+1)}\left(\frac{z}{2}\right)^a
-$$
-
-Where:
-
-$$
-\Gamma(n) = (n-1)!
-$$
-
-Therefore for small z:
-
-$$
-e^{i z \cos \theta} \approx J_0(z)+2iJ_1(z)\cos(\theta) \approx1 + i z \cos \theta
-$$
-
-Replacing for:
-
-$$
-z = 2\pi f \tau_0 \quad\theta = \omega_s t \quad \omega = 2\pi f \quad\tau = \tau_0 \cos(\omega_s t)
-$$
-
-We then get:
-
-$$
-e^{i 2\pi f\tau_0\cos(\omega_s t)} = 1 + i 2\pi f\tau_0\cos(\omega_st)
-$$
-
-Or:
-
-$$
-\boxed{e^{i\omega\tau} = 1 + i\omega \tau}
-$$
-
-Re-substituting into our equation for induced voltage yields:
-
-$$
-V_{ind} = -qN_b\int_{-\infty}^\infty S(f)Z(f)(1+i\omega\tau )df
-$$
-
-Defining:
+This assumes that the bunch profile does not change during one turn and that the wake decays within one turn. The bunch spectrum and the impedance are the Fourier transforms
 
 $$
 \begin{aligned}
-Z_0 &= \int_{-\infty}^\infty S(f) Z(f) df = \int_{-\infty}^\infty S(f) R(f) df\cr
-Z_1 &= \int_{-\infty}^\infty S(f) Z(f) i \omega df = 2\pi\int_{-\infty}^{\infty}S(f)X(f)fdf
+S(f) &= \int_{-\infty}^{\infty}\rho(\tau)\,e^{-j\omega\tau}\,d\tau\\
+Z(f) &= \int_{-\infty}^{\infty}W(\tau)\,e^{-j\omega\tau}\,d\tau
 \end{aligned}
 $$
 
-Our expression simplifies to:
+with $S(0) = 1$. By the convolution theorem,
 
 $$
-\boxed{V_{ind} = -qN_b(Z_0 + \tau Z_1 + ...)}
+V_{ind}(\tau) = -qN_b\int_{-\infty}^{\infty}SZ\,e^{j\omega\tau}\,df
 $$
 
-For an impedance defined by:
+with $S = S(f)$ and $Z = Z(f)$.
+
+Because $\rho$ and $W$ are real, $S(-f) = S^*(f)$ and $Z(-f) = Z^*(f)$. With $Z = R + jX$ and $S = S_r + jS_i$, the resistance $R$ and $S_r$ are even in $f$; the reactance $X$ and $S_i$ are odd.
+
+If the bunch returns unchanged every turn and the wake persists for several turns, the beam current is periodic in $T_s$ and its spectrum is discrete at the revolution harmonics $f_n = n/T_s$:
 
 $$
-Z(f) = R(f) + j X(f)
+V_{ind}(\tau) = -\frac{qN_b}{T_s}\sum_n S(f_n)Z(f_n)e^{jn\omega_s\tau}
 $$
 
-As it is defined by the fourier transform of the real wake potential, it is hermitian (as is the spectrum) if it is hermitian, $R(f)$ is even and $X(f)$ is odd:
+where the sum runs over all integers $n$.
 
-## Equations of Motion
+The space-charge field moves with the bunch and does not persist from turn to turn, so the single-turn form suffices for it.
 
-If we now recite our equation of motion:
+## Space-charge impedance
 
-$$
-\ddot{\phi}+\frac{h\omega_s^2\eta}{2\pi\beta_s^2E_s}\left(qV_g g(\phi)+qV_{ind}\right)=0
-$$
+The derivation assumes:
 
-Or equivalently:
+- a round beam of radius $a$ with uniform transverse density, centered in a round, perfectly conducting pipe of radius $b$, both constant around the ring;
+- all particles moving at the same speed $v = \beta_sc$;
+- the long-wavelength limit: $\lambda$ changes little over a distance $b/\gamma_s$, so that $\omega b/(\beta_s\gamma_sc) \ll 1$ at all frequencies in the bunch spectrum.
 
-$$
-\ddot{\tau} + \frac{\eta}{\beta_s^2E_sT_{rev}}q\left(V_g g(h\omega_s\tau)+V_{ind}(\tau)\right) = 0
-$$
-
-Which substitutes to:
+In this limit the transverse field at each longitudinal position $z$ is the electrostatic field of the local line density $\lambda_z(z)$, in charge per unit length. Gauss's law with $\Phi(b) = 0$ gives the scalar potential
 
 $$
-\ddot{\phi}+\frac{\Omega_s^2}{\cos\varphi_s}g(\phi)=\frac{\Omega_s^2}{\cos\varphi_s}\frac{q N_b}{V_g}\left(Z_0+Z_1(\frac{\phi}{h\omega_s})\right)
+\Phi(r, z) = \frac{\lambda_z(z)}{2\pi\epsilon_0}\,g(r)
 $$
 
-or more consicely:
+with the geometry factor
 
 $$
-\boxed{\ddot{\phi}+\frac{\Omega_s^2}{\cos\varphi_s}\left(g(\phi)+\frac{q N_b}{V_g}\left( Z_0+Z_1 \frac{\phi}{h\omega_s}\right) \right) = 0}
+g(r) = \begin{cases}
+\frac{1}{2} + \ln\frac{b}{a} - \frac{r^2}{2a^2}, & r \le a\\[1.5ex]
+\ln\frac{b}{r}, & a \le r \le b .
+\end{cases}
 $$
+
+The beam current adds the vector potential $A_z = \beta_s\Phi/c$. Because the fields depend on $z - vt$ only, $\partial/\partial t = -v\,\partial/\partial z$, and
+
+$$
+\begin{aligned}
+E_z &= -\frac{\partial\Phi}{\partial z} - \frac{\partial A_z}{\partial t} = -\left(1 - \beta_s^2\right)\frac{\partial\Phi}{\partial z}\\
+&= -\frac{g(r)}{2\pi\epsilon_0\gamma_s^2}\,\frac{\partial\lambda_z}{\partial z} .
+\end{aligned}
+$$
+
+The electric and magnetic contributions cancel except for a fraction $1/\gamma_s^2$. [The Space Charge Geometry Factor](/g) derives $E_z$ from Faraday's law and gives $g$ for parabolic and Gaussian transverse profiles. Many texts use $g_0 = 1 + 2\ln(b/a) = 2g(0)$ instead; the average of $g$ over the uniform beam is $\bar{g} = 1/4 + \ln(b/a)$.
+
+A particle a distance $z$ ahead of the synchronous particle arrives earlier by $z/v$, so $z = -v\tau$, $\lambda_z = \lambda/v$, and $\partial\lambda_z/\partial z = -v^{-2}\,d\lambda/d\tau$. Integrating $E_z$ over the circumference $C = 2\pi R = vT_s$, with the impedance of free space $Z_0 = 1/(\epsilon_0c) \approx 376.73\ \Omega$ and $\omega_s = v/R$,
+
+$$
+\begin{aligned}
+V_{sc}(\tau) &= CE_z = \frac{2\pi R\,g}{2\pi\epsilon_0\gamma_s^2v^2}\,\frac{d\lambda}{d\tau}\\
+&= \frac{gZ_0}{\beta_s\gamma_s^2\omega_s}\,\frac{d\lambda}{d\tau} .
+\end{aligned}
+$$
+
+The head of the bunch ($\tau < 0$, $d\lambda/d\tau > 0$) gains energy and the tail loses it. The voltage acts on a particle at radius $r$ through $g(r)$. A particle with betatron motion samples a range of radii, and its effective $g$ is an average over that motion ([effective geometry factor](/g_bar), [2], [3]). A single impedance requires one representative value, usually $g(0)$ or $\bar{g}$. A round Gaussian beam of rms size $\sigma$ in each plane is often modeled as a uniform beam with $a = 2\sigma$, which has the same second moments.
+
+Substituting $\lambda = \Lambda e^{j\omega\tau}$ and comparing with $V_{ind} = -Z\Lambda e^{j\omega\tau}$ gives the space-charge impedance
+
+$$
+\boxed{\frac{Z_{sc}}{n} = -j\,\frac{gZ_0}{\beta_s\gamma_s^2}}, \qquad n = \frac{\omega}{\omega_s} .
+$$
+
+$Z_{sc}$ is purely reactive, with $X < 0$ for $f > 0$ (capacitive in sign), and $Z_{sc}/n$ is independent of frequency within the long-wavelength limit. The limit fails near $\omega \approx \beta_s\gamma_sc/b$, above which $|Z_{sc}/n|$ decreases.
+
+## Linearized induced voltage
+
+Particles near the bunch center see an induced voltage that is approximately linear in $\tau$. In the integrand of $V_{ind}$,
+
+$$
+e^{j\omega\tau} = 1 + j\omega\tau + O\!\left((\omega\tau)^2\right)
+$$
+
+which holds when $|\omega\tau| \ll 1$ at all frequencies where $|S(f)Z(f)|$ is significant. For a bunch of rms length $\sigma_\tau$, $|S(f)|$ falls off above $f \approx 1/(2\pi\sigma_\tau)$, so the expansion applies to particles with $|\tau| \ll \sigma_\tau$.
+
+For a particle oscillating as $\tau = \hat{\tau}\cos\Omega_st$, the [Jacobi-Anger expansion](https://en.wikipedia.org/wiki/Jacobi%E2%80%93Anger_expansion)
+
+$$
+e^{j\omega\hat{\tau}\cos\Omega_st} = \sum_{m=-\infty}^{\infty}j^mJ_m(\omega\hat{\tau})\,e^{jm\Omega_st}
+$$
+
+shows what the linear term omits. For $0 < z \ll \sqrt{|m| + 1}$ the Bessel functions are $J_m(z) \approx (z/2)^m/m!$ for $m \ge 0$, and $J_{-m} = (-1)^mJ_m$. Hence $J_0 \approx 1 - (\omega\hat{\tau})^2/4$, the dipole terms $m = \pm 1$ sum to $2jJ_1\cos\Omega_st \approx j\omega\tau$, and the harmonics $|m| \ge 2$ are of order $(\omega\hat{\tau})^2$ or smaller.
+
+Defining the spectral moments
+
+$$
+\begin{aligned}
+\mathcal{Z}_0 &= \int_{-\infty}^{\infty}S(f)\,Z(f)\,df\\
+\mathcal{Z}_1 &= \int_{-\infty}^{\infty}j\omega\,S(f)\,Z(f)\,df
+\end{aligned}
+$$
+
+in units of $\Omega/\mathrm{s}$ and $\Omega/\mathrm{s}^2$, the induced voltage near the center is
+
+$$
+\boxed{V_{ind}(\tau) \approx -qN_b\left(\mathcal{Z}_0 + \mathcal{Z}_1\tau\right)}
+$$
+
+so $-qN_b\mathcal{Z}_0$ is the voltage at the bunch center and $-qN_b\mathcal{Z}_1$ its slope. The parity of $R$, $X$, $S_r$ and $S_i$ removes the odd parts of the integrands and leaves real moments:
+
+$$
+\begin{aligned}
+\mathcal{Z}_0 &= \int_{-\infty}^{\infty}\left(S_rR - S_iX\right)df\\
+\mathcal{Z}_1 &= -2\pi\int_{-\infty}^{\infty}f\left(S_iR + S_rX\right)df
+\end{aligned}
+$$
+
+For a bunch symmetric about its center, $S$ is real; then $\mathcal{Z}_0 = \int SR\,df$ depends only on the resistance and $\mathcal{Z}_1 = -2\pi\int fSX\,df$ only on the reactance.
+
+For the space-charge impedance, $R = 0$ and $X = -(\omega/\omega_s)\,gZ_0/(\beta_s\gamma_s^2)$. With $\int\omega^2S\,df = -\rho''(0)$,
+
+$$
+\mathcal{Z}_0 = 0, \qquad \mathcal{Z}_1 = -\frac{gZ_0}{\beta_s\gamma_s^2\omega_s}\,\rho''(0)
+$$
+
+which agrees with differentiating $V_{sc}$ directly. For a parabolic profile of full length $L$,
+
+$$
+\rho(\tau) = \frac{3}{2L}\left(1 - \frac{4\tau^2}{L^2}\right), \qquad |\tau| \le \frac{L}{2}
+$$
+
+the curvature $\rho'' = -12/L^3$ is the same everywhere inside the bunch, so $V_{sc} = -qN_b\mathcal{Z}_1\tau$ holds exactly for $|\tau| \le L/2$, with
+
+$$
+\mathcal{Z}_1 = \frac{12\,gZ_0}{\beta_s\gamma_s^2\omega_sL^3} .
+$$
+
+For a Gaussian profile the linear form holds only near the center (Fig. 1).
+
+<figure>
+<img src="/assets/notes_sc_voltage.svg" alt="Line density and space-charge voltage across Gaussian and parabolic bunches of equal rms length, with the linear approximations at the bunch center">
+<figcaption>
+
+**Fig. 1.** Normalized line density $\rho$ (top) and its derivative (bottom) for Gaussian and parabolic bunches of equal rms length $\sigma_\tau$; the parabolic full length is $L = 2\sqrt{5}\,\sigma_\tau$. The lower panel is $V_{sc}$ in units of $qN_bgZ_0/(\beta_s\gamma_s^2\omega_s\sigma_\tau^2)$. Dashed lines are the linear approximation $-qN_b\mathcal{Z}_1\tau$.
+
+</figcaption>
+</figure>
+
+## Equation of motion
+
+Adding $V_{ind}$ to the RF voltage in the smooth approximation,
+
+$$
+\begin{aligned}
+\dot{\tau} &= \kappa w\\
+\dot{w} &= \frac{q}{T_s}\left[V_g\,g(h\omega_s\tau) + V_{ind}(\tau)\right]
+\end{aligned}
+$$
+
+and eliminating $w$,
+
+$$
+\begin{aligned}
+\ddot{\tau} = \frac{\eta q}{\beta_s^2E_sT_s}\,\big[&V_g\,g(h\omega_s\tau)\\
+&+ V_{ind}(\tau)\big] .
+\end{aligned}
+$$
+
+In terms of $\phi = h\omega_s\tau$ the coefficient becomes $h\omega_s\kappa q/T_s$, which equals $-\Omega_s^2/(V_g\cos\varphi_s)$ with $\Omega_s^2 = -h\omega_s^2\eta qV_g\cos\varphi_s/(2\pi\beta_s^2E_s)$. Hence
+
+$$
+\ddot{\phi} + \frac{\Omega_s^2}{\cos\varphi_s}\left[g(\phi) + \frac{V_{ind}}{V_g}\right] = 0 .
+$$
+
+Substituting the linearized induced voltage,
+
+$$
+\boxed{
+\begin{aligned}
+&\ddot{\phi} + \frac{\Omega_s^2}{\cos\varphi_s}\,\Big[g(\phi)\\
+&\qquad - \frac{qN_b}{V_g}\Big(\mathcal{Z}_0 + \frac{\mathcal{Z}_1\phi}{h\omega_s}\Big)\Big] = 0
+\end{aligned}
+}
+$$
+
+With $g(\phi) \approx \phi\cos\varphi_s$ this becomes $\ddot{\phi} + \Omega^2(\phi - \phi_0) = 0$, with
+
+$$
+\begin{aligned}
+\Omega^2 &= \Omega_s^2\left(1 - \frac{qN_b\mathcal{Z}_1}{h\omega_sV_g\cos\varphi_s}\right)\\
+\phi_0 &= \frac{\Omega_s^2}{\Omega^2}\,\frac{qN_b\mathcal{Z}_0}{V_g\cos\varphi_s} .
+\end{aligned}
+$$
+
+$\phi_0$ is the shift of the stable phase that replaces the energy lost to the resistive impedance; to first order it satisfies $V_g[\sin(\varphi_s + \phi_0) - \sin\varphi_s] = qN_b\mathcal{Z}_0$. $\Omega$ is the incoherent synchrotron frequency of a particle near the center of a bunch whose profile is stationary. The induced voltage is treated as a fixed function of $\tau$, which is self-consistent only if the profile is matched to the combined RF and induced potential. The coherent frequency of a dipole oscillation of the whole bunch differs, because the induced voltage then moves with the bunch; it is not treated here.
+
+For space charge and a parabolic bunch,
+
+$$
+\begin{aligned}
+\frac{\Omega^2}{\Omega_s^2} &= 1 - \frac{12\,qN_b\,gZ_0}{h\omega_s^2\beta_s\gamma_s^2L^3V_g\cos\varphi_s}\\
+&= 1 + \frac{12\,qN_b\operatorname{Im}(Z_{sc}/n)}{h\omega_s^2L^3V_g\cos\varphi_s} .
+\end{aligned}
+$$
+
+Below transition ($\cos\varphi_s > 0$) space charge lowers the synchrotron frequency; above transition it raises it. Because $V_{sc}$ is linear across a parabolic bunch, every particle in the bunch receives the same shift of $\Omega^2$, while the nonlinearity of the RF wave still spreads the frequencies with amplitude.
+
+## References
+
+1. A. W. Chao, *Physics of Collective Beam Instabilities in High Energy Accelerators*. New York, NY, USA: Wiley, 1993.
+2. A. Laut and A. Lasheen, "Influence of transverse motion on longitudinal space charge in the CERN PS," in *Proc. HB2021*, Batavia, IL, USA, 2021, pp. 83–88, doi: [10.18429/JACoW-HB2021-MOP13](https://doi.org/10.18429/JACoW-HB2021-MOP13).
+3. A. Laut, "Longitudinal space charge modeling in the CERN PS," M.S. thesis, Université Paris-Saclay, 2021. [Online]. Available: [cds.cern.ch/record/2801220](http://cds.cern.ch/record/2801220)

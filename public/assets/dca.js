@@ -1,13 +1,19 @@
-// V_n = (V_{n-1} + C)(1 + r_n) for monthly returns in upro.csv
+// Monthly contribution C, balance V_n = (V_{n-1} + c_n)(1 + r_n) for monthly returns r_n in upro.csv.
+// Constant dollars (default): c_n = C I_n / I_N with I the CPI-U, balance shown as V_n I_N / I_n,
+// so every contribution and balance is in dollars of the last month. Nominal: c_n = C, current dollars.
 (async () => {
-  const $ = q => document.querySelector(".dca " + q), cv = $("canvas"), x = cv.getContext("2d");
-  const rows = (await (await fetch(document.querySelector(".dca").dataset.csv)).text()).trim().split("\n").slice(1).map(l => l.split(","));
-  const N = rows.length, run = k => { let v = 0; return rows.map(r => v = (v + 1) * (1 + +r[k])); };
-  const F = [rows.map((_, i) => i + 1), run(2), run(1)], names = ["Paid in", "S&P 500", "UPRO"], start = 53.8; // UPRO begins June 2009
+  const box = document.querySelector(".dca"), $ = q => box.querySelector(q), cv = $("canvas"), x = cv.getContext("2d");
+  const rows = (await (await fetch(box.dataset.csv)).text()).trim().split("\n").slice(1).map(l => l.split(","));
+  const N = rows.length, I = rows.map(r => +r[3]), IN = I[N - 1];
+  const month = i => new Date(rows[i][0] + "-15").toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  let real = true, F;
+  const run = k => { let v = 0; return rows.map((r, i) => { v = (v + (real ? I[i] / IN : 1)) * (1 + +r[k]); return real ? v * IN / I[i] : v; }); };
+  const series = () => { F = [rows.map((_, i) => i + 1), run(2), run(1)]; $("#unit").textContent = real ? month(N - 1) + " dollars" : "Current dollars"; };
+  const names = ["Paid in", "S&P 500", "UPRO"], start = 53.8; // UPRO begins June 2009
   let t = N - 1, C = 1000, log = false, on = false, last = 0, hover = null, col;
   const at = (f, t) => { const i = Math.floor(t); return i >= N - 1 ? f[N - 1] : f[i] + (f[i + 1] - f[i]) * (t - i); };
   const short = v => "$" + (v >= 1e6 ? +(v / 1e6).toFixed(1) + "M" : v >= 1e3 ? +(v / 1e3).toFixed(1) + "K" : +v.toFixed(1));
-  const css = () => { const s = document.createElement("i"); document.querySelector(".dca").append(s); col = {}; for (const k of ["ink", "mut", "line", "cu", "blue", "bg"]) { s.style.color = `var(--${k})`; col[k] = getComputedStyle(s).color; } s.remove(); };
+  const css = () => { const s = document.createElement("i"); box.append(s); col = {}; for (const k of ["ink", "mut", "line", "cu", "blue", "bg"]) { s.style.color = `var(--${k})`; col[k] = getComputedStyle(s).color; } s.remove(); };
   const draw = () => {
     const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1, n = Math.floor(t);
     cv.width = w * d; cv.height = h * d; x.scale(d, d); x.font = "14px Archivo, system-ui"; x.textBaseline = "middle";
@@ -31,18 +37,19 @@
     let i = n;
     if (hover !== null) { i = Math.max(0, Math.min(n, Math.round((hover - L) / (R - L) * xm))); x.strokeStyle = col.ink; x.lineWidth = 1; x.beginPath(); x.moveTo(X(i), T); x.lineTo(X(i), B); x.stroke(); }
     ["#paid", "#spx", "#upro"].forEach((q, k) => $(q).textContent = "$" + Math.round(C * F[k][i]).toLocaleString("en-US"));
-    $("#when").textContent = new Date(rows[i][0] + "-15").toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    $("#when").textContent = month(i);
     $("#t").value = n;
   };
   const set = v => { on = v; $("#play").textContent = v ? "Pause" : t >= N - 1 ? "Play" : "Resume"; if (v) { hover = null; if (t >= N - 1) t = 0; last = performance.now(); requestAnimationFrame(step); } };
   const step = q => { if (!on) return; t = Math.min(N - 1, t + Math.max(0, Math.min(q - last, 50)) * .013); last = q; if (t >= N - 1) set(false); draw(); if (on) requestAnimationFrame(step); };
   $("#play").onclick = () => set(!on);
   $("#log").onclick = e => { log = !log; e.currentTarget.setAttribute("aria-pressed", log); draw(); };
+  $("#real").onclick = e => { real = !real; e.currentTarget.setAttribute("aria-pressed", real); series(); draw(); };
   $("#t").max = N - 1; $("#t").oninput = e => { t = +e.target.value; hover = null; set(false); draw(); };
   $("#C").oninput = e => { if (+e.target.value > 0) { C = +e.target.value; draw(); } };
   cv.onpointermove = cv.onpointerdown = e => { if (!on) { hover = e.offsetX; draw(); } };
   cv.onpointerleave = () => { hover = null; if (!on) draw(); };
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { css(); draw(); });
-  css(); new ResizeObserver(draw).observe(cv);
+  series(); css(); new ResizeObserver(draw).observe(cv);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); set(true); } }, { threshold: .5 }).observe(cv);
 })();
