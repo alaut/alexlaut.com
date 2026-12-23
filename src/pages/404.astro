@@ -1,0 +1,17 @@
+---
+// Cloudflare Pages serves dist/404.html with a 404 status for unknown paths.
+// Without it, Pages treats the site as a single-page app and answers every path with the home page.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Alex Laut" description="This page does not exist on alexlaut.com.">
+  <main class="wrap">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>Nothing lives at this address. Try the <a href="/">home page</a>, or the <a href="/#projects">projects</a> and <a href="/#notes">notes</a>.</p>
+  </main>
+</Base>
+
+<style>
+  main { max-width: 46rem; padding-block: 6rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: .5rem 1rem; }
+</style>

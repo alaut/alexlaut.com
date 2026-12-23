@@ -44,8 +44,10 @@ $$
 Our charge density $\lambda(\tau)$ and wake function $\mathcal{W}(\tau)$ can be re-written in frequency domain as bunch spectrum $S(f)$ and impedance $Z(f)$:
 
 $$
+\begin{gathered}
 S(f) = \mathcal{F}\{\lambda(\tau)\} = \int_{-\infty}^{\infty}\lambda(\tau)e^{-i\omega\tau}d\tau \\
 Z(f) = \mathcal{F}\{W(\tau)\} = \int_{-\infty}^{\infty}W(\tau)e^{-i\omega\tau}d\tau
+\end{gathered}
 $$
 
 Using fourier properties, our induced voltage in the frequency domain is:

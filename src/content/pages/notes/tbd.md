@@ -84,8 +84,10 @@ $$
 We can further deduce from $\beta(s)$, given by our optics, the following:
 
 $$
+\begin{gathered}
 \alpha(s) = -\frac{1}{2}\beta'(s)\\
 \gamma(s) = \frac{1+\alpha(s)^2}{\beta(s)}
+\end{gathered}
 $$
 
 This elliptical distribution appears rotated by $\phi$ as defined by:
