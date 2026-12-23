@@ -1,7 +1,7 @@
 ---
 title: 'apres'
 kind: 'project'
-description: 'A toolkit used to reconstruct accelerator apertures using ray-casting.'
+description: 'A toolkit that reconstructs accelerator apertures by ray casting.'
 repo: 'https://github.com/alaut/apres'
 ---
 

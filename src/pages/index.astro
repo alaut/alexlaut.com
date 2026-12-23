@@ -13,25 +13,25 @@ const capabilities = [
     title: 'Optics',
     img: '/images/optics.png',
     alt: 'Simulated quasi-optical beam propagating through a mirror relay',
-    text: 'Quasi-optical design and THz beam propagation, from corrugated waveguide to free-space mirror relays.',
+    text: 'Quasi-optical design and terahertz beam propagation in corrugated waveguide and free-space mirror relays.',
   },
   {
     title: 'Controls',
     img: '/images/controls.jpg',
     alt: 'Rack-mounted control chassis with relay banks and custom wiring',
-    text: 'Instrumentation and machine control — custom chassis, interlocks, and data acquisition built to run real hardware.',
+    text: 'Instrumentation and machine control, including custom chassis, interlocks, and data acquisition for high-power hardware.',
   },
   {
     title: 'Computation',
     img: '/images/computation.png',
     alt: 'CAD model of an accelerator cavity with tuning ports',
-    text: 'Electromagnetic and multiphysics simulation, CAD-driven modeling, and numerical tooling in Python.',
+    text: 'Electromagnetic and multiphysics simulation, CAD-based modeling, and numerical tools in Python.',
   },
   {
     title: 'Research',
     img: '/images/research.png',
     alt: 'Optimized coil trajectories forming a spherical winding pattern',
-    text: 'From first-principles beam dynamics to published experiment: design, measurement, and iteration.',
+    text: 'Beam dynamics from first principles through experiment: design, measurement, and iteration.',
   },
 ];
 
@@ -148,43 +148,43 @@ const links = [
   <main>
     <section class="hero wrap">
       <div class="hero-text">
-        <p class="eyebrow">Engineer &amp; Physicist — Fusion / Accelerators</p>
-        <h1>Building the machines that make fusion possible.</h1>
+        <p class="eyebrow">Engineer and physicist · Fusion and accelerators</p>
+        <h1>Millimeter-wave systems and beam physics for fusion and particle accelerators</h1>
         <p class="lede">
-          I'm a Franco-American engineer and physicist developing fusion-enabling
-          technologies and particle accelerators — gyrotrons, THz transmission
-          lines, RF optics, and the beam physics that ties them together.
+          I am a Franco-American engineer and physicist. My work covers
+          fusion-enabling technologies and particle accelerators: gyrotrons,
+          terahertz transmission lines, RF optics, and the beam physics that
+          couples them.
         </p>
         <p class="lede-2">
-          I work hard and take pride in it, but that doesn't keep me inside:
-          aspiring mountaineer, excessive skier, distance runner, adrenaline junkie.
+          Outside the laboratory I ski, mountaineer, and run long distances.
         </p>
       </div>
       <div class="hero-photo">
         <img src="/images/portrait.jpg" alt="Alex Laut in the high mountains, snowfields and ridgeline behind" />
-        <span class="photo-note">Somewhere above the snow line</span>
+        <span class="photo-note">Above the snow line</span>
       </div>
     </section>
 
     <section id="focus" class="wrap section">
       <p class="eyebrow">Focus</p>
-      <h2>Two threads, one goal</h2>
+      <h2>Research areas</h2>
       <div class="focus-grid">
         <article class="focus-card">
           <img src="/images/fusion.jpg" alt="Interior of a gyrotron cavity assembly in machined copper" loading="lazy" />
           <div class="focus-body">
             <h3>Fusion-Enabling Technologies</h3>
-            <p>Gyrotrons, THz transmission lines, and RF optics — the
-            high-power millimeter-wave systems that heat and drive
-            next-generation fusion devices.</p>
+            <p>Gyrotrons, terahertz transmission lines, and RF optics:
+            high-power millimeter-wave systems for electron cyclotron
+            heating and current drive in fusion devices.</p>
           </div>
         </article>
         <article class="focus-card">
           <img src="/images/accelerators.jpg" alt="Precision-machined copper vane of a radio-frequency quadrupole" loading="lazy" />
           <div class="focus-body">
             <h3>Particle Accelerators</h3>
-            <p>Synchrotrons, RFQs, beam dynamics, and diagnostics — designing,
-            modeling, and measuring the beams themselves.</p>
+            <p>Synchrotrons, radio-frequency quadrupoles, beam dynamics, and
+            diagnostics: design, modeling, and measurement of the beam.</p>
           </div>
         </article>
       </div>
@@ -192,7 +192,7 @@ const links = [
 
     <section id="capabilities" class="wrap section">
       <p class="eyebrow">Capabilities</p>
-      <h2>How the work gets done</h2>
+      <h2>Methods</h2>
       <div class="cap-grid">
         {capabilities.map((c) => (
           <article class="cap-card">
@@ -205,20 +205,20 @@ const links = [
     </section>
 
     <section id="work" class="wrap section">
-      <p class="eyebrow">In practice</p>
-      <h2>From simulation to hardware</h2>
+      <p class="eyebrow">Figures</p>
+      <h2>Simulation and hardware</h2>
       <div class="fig-grid">
         <Figure
           src="/images/mode-converter.png"
           alt="Simulated field cross-section of a gyrotron internal mode converter"
-          num="01"
-          caption="Simulated cross-section of a gyrotron internal mode converter, optimized with phase-correcting mirrors to produce a purely Gaussian output beam."
+          num="1"
+          caption="Simulated field cross section of a gyrotron internal mode converter. Phase-correcting mirrors shape the output into a Gaussian beam."
         />
         <Figure
           src="/images/planar-magnetics.jpg"
           alt="Planar shim coil printed circuit boards mounted on aluminum plates"
-          num="02"
-          caption="Planar magnetics for electromagnetic shimming — unwanted field gradients are cancelled to achieve high field homogeneity in a compact, inexpensive package."
+          num="2"
+          caption="Planar shim coils on printed circuit boards. The coils cancel residual field gradients and raise field homogeneity in a compact, low-cost assembly."
         />
       </div>
     </section>
@@ -230,7 +230,7 @@ const links = [
         {projects.map((p) => (
           <li><a href={`/${p.id}`}>{p.data.title}</a><p>{p.data.description}</p></li>
         ))}
-        <li><strong>glib</strong><p>A preliminary toolkit intended to standardize the research and development of high frequency quasi-optical mode converters for high power gyrotrons.</p></li>
+        <li><strong>glib</strong><p>A toolkit, in development, for the design of high-frequency quasi-optical mode converters for high-power gyrotrons.</p></li>
       </ul>
     </section>
 
@@ -279,21 +279,15 @@ const links = [
 
     <section id="outside" class="wrap section">
       <p class="eyebrow">Outside</p>
-      <h2>Why, and what else</h2>
+      <h2>Motivation and interests</h2>
       <div class="outside-grid">
         <blockquote class="motive">
-          Fundamentally, my motivation for pursuing a career in physics and
-          engineering stems from a desire to develop solutions to combat
-          climate change.
+          I pursue physics and engineering to develop technology that
+          mitigates climate change.
         </blockquote>
         <div class="outside-text">
-          <p>Passionate for the outdoors, I have a wide and diverse range of
-          hobbies, ever pushing myself to improve technical and physical
-          capabilities. My main and highest passion has always been skiing,
-          but as life continues I've taken on other serious hobbies —
-          running, climbing, mountaineering, slacklining. Most recently I've
-          found a healthy addiction to surfing, which I'm eagerly trying to
-          improve.</p>
+          <p>Skiing is my primary pursuit. I also run, climb, mountaineer, and
+          slackline, and I have recently taken up surfing.</p>
           <ul class="pursuits">
             {pursuits.map((x) => <li>{x}</li>)}
           </ul>

@@ -1,7 +1,7 @@
 ---
 title: 'filter-pack'
 kind: 'project'
-description: 'A toolkit used to characterize the X-ray energy spectrum of Thomson photons by transmission analysis through a filter pack on a single shot basis.'
+description: 'A toolkit that reconstructs the single-shot X-ray energy spectrum of Thomson-scattered photons from their transmission through an attenuating filter pack.'
 ---
 
 ## Introduction
