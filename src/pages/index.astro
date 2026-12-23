@@ -37,7 +37,50 @@ const capabilities = [
 
 const pursuits = ['Skiing', 'Mountaineering', 'Climbing', 'Running', 'Backpacking', 'Cliff jumping', 'Slacklining', 'Surfing'];
 
+// Metadata checked against Crossref / doi.org and the resume. No doi means no DOI exists.
 const publications = [
+  {
+    authors: 'Laut, A. J., & Sirigiri, J. R.',
+    year: 2025,
+    title: 'Field and phase retrieval of a 395 GHz gyrotron beam as an equivalent Hermite-Gaussian source',
+    venue: '50th International Conference on Infrared, Millimeter, and Terahertz Waves (IRMMW-THz), Helsinki',
+    doi: '10.1109/IRMMW-THz61557.2025.11319711',
+  },
+  {
+    authors: 'Thackston, K. A., Laut, A., & Anderson, J. P.',
+    year: 2024,
+    title: 'Phase-correcting millimeter-wave miter bend mirrors to reduce mode conversion',
+    venue: '49th International Conference on Infrared, Millimeter, and Terahertz Waves (IRMMW-THz), Perth',
+    doi: '10.1109/IRMMW-THz60956.2024.10697488',
+  },
+  {
+    authors: 'Laut, A., Thackston, K., Moeller, C., Packard, D., & Wang, H.',
+    year: 2024,
+    title: 'Models for power combining magnetrons in a magic tee',
+    venue: 'IPAC2024, Nashville, 1478–1481',
+    doi: '10.18429/JACoW-IPAC2024-TUPR26',
+  },
+  {
+    authors: 'Laut, A., Thackston, K., & Anderson, J.',
+    year: 2023,
+    title: 'Improved analysis techniques for millimeter wave beams in noisy environments',
+    venue: '48th International Conference on Infrared, Millimeter, and Terahertz Waves (IRMMW-THz), Montreal',
+    note: 'available on request',
+  },
+  {
+    authors: 'Gorelov, Y., Torrezan, A. C., … Laut, A., et al.',
+    year: 2023,
+    title: 'Current status of the ECH gyrotron system on the DIII-D tokamak',
+    venue: '48th International Conference on Infrared, Millimeter, and Terahertz Waves (IRMMW-THz), Montreal',
+    doi: '10.1109/IRMMW-THz57677.2023.10299345',
+  },
+  {
+    authors: 'Laut, A., & Lasheen, A.',
+    year: 2021,
+    title: 'Influence of transverse motion on longitudinal space charge in the CERN PS',
+    venue: 'HB2021, Fermilab, MOP13',
+    doi: '10.18429/JACoW-HB2021-MOP13',
+  },
   {
     authors: 'Keller, T. J., Laut, A. J., Sirigiri, J., & Maly, T.',
     year: 2020,
@@ -49,24 +92,21 @@ const publications = [
     authors: 'Scott, F. J., Sesti, E. L., Choi, E. J., Laut, A. J., Sirigiri, J. R., & Barnes, A. B.',
     year: 2018,
     title: 'Magic angle spinning NMR with metallized rotors as cylindrical microwave resonators',
-    venue: 'Magnetic Resonance in Chemistry, 56(9)',
+    venue: 'Magnetic Resonance in Chemistry, 56(9), 831–835',
     doi: '10.1002/mrc.4744',
   },
 ];
 
 const reports = [
-  { title: 'Influence of Transverse Motion on Longitudinal Space Charge', meta: 'Laut & Lasheen, 2024 · report', href: 'https://drive.google.com/open?id=1PhQYwWdUcJk5RQnqDtEJrVVRZ-iXyA4H' },
-  { title: 'Longitudinal Space Charge Modeling in the CERN PS', meta: 'Laut · report', href: 'https://drive.google.com/open?id=1TPaVWdmchktroe1Nj694kba4lzYb13kg' },
+  { title: 'Longitudinal Space Charge Modeling in the CERN PS', meta: "Laut, 2021 · Master's thesis, Université Paris-Saclay", href: 'https://drive.google.com/open?id=1TPaVWdmchktroe1Nj694kba4lzYb13kg' },
   { title: 'Design of a Homogeneous Hybrid Magnet for NMR Spectroscopy', meta: 'Laut et al. · report', href: 'https://drive.google.com/open?id=1XIjQKoR8PM5GfFx86lYtWZvwlAOljZfE' },
-  { title: 'Nuclear Forensics as a Digital Library Search Problem', meta: 'Laut et al. · report', href: 'https://drive.google.com/open?id=1UkPPC4kOTAuZsOISksNXyCuM6fNvVGQG' },
-  { title: 'Utilization of Neutron Activation Analysis for Purity Assessment', meta: 'Laut, 2014 · report', href: 'https://drive.google.com/open?id=1XlHlciurUm4A0ZexwFQKezoCLLl3rHbr' },
+  { title: 'Nuclear Forensics as a Digital Library Search Problem', meta: 'Laut et al. · poster, UC Berkeley', href: 'https://drive.google.com/open?id=1XeDgURglrrwIZoawUqXlumqYazt8Z_os' },
+  { title: 'Utilization of Neutron Activation Analysis for Purposes of Identifying Neutron Capture Cross Sections', meta: 'Laut, 2014 · internship report, CEA Cadarache', href: 'https://drive.google.com/open?id=1XlHlciurUm4A0ZexwFQKezoCLLl3rHbr' },
 ];
 
 const talks = [
-  { title: 'APS DPP 2021', meta: 'slides', href: 'https://drive.google.com/file/d/10y49GyfYOVaIusFXJEx71O-v7moU0_Cs/view?usp=sharing' },
-  { title: 'HB 2021', meta: 'recorded talk', href: 'https://drive.google.com/open?id=1CI-gvtJ-u06M6Qw6mNOClsOPsJIBxdQC' },
-  { title: 'Longitudinal Space Charge Modeling in the PS', meta: 'slides', href: 'https://drive.google.com/open?id=1CYmFj_nR2R_V73TwzNmf9k5tRAi8XF1I' },
-  { title: 'APS DPP 2020', meta: 'slides', href: 'https://drive.google.com/open?id=1vLP3QABYrlG6eMAwrrlmdGtwMwSkizjN' },
+  { title: 'Thomson X-Ray Spectrum Reconstruction Using an Attenuating Filter-Pack', meta: 'APS DPP 2020 · slides', href: 'https://drive.google.com/open?id=1vLP3QABYrlG6eMAwrrlmdGtwMwSkizjN' },
+  { title: 'Thomson X-Ray Spectrum Reconstruction Using an Attenuating Filter-Pack', meta: 'APS DPP 2020 · recorded talk', href: 'https://drive.google.com/file/d/10y49GyfYOVaIusFXJEx71O-v7moU0_Cs/view?usp=sharing' },
 ];
 
 const outside = [
@@ -213,7 +253,9 @@ const links = [
               <li>
                 <span class="pub-title">{p.title}</span>
                 <span class="pub-meta">{p.authors} ({p.year}). <em>{p.venue}</em>.</span>
-                <a class="pub-doi" href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a>
+                {p.doi
+                  ? <a class="pub-doi" href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a>
+                  : <span class="pub-doi">{p.note}</span>}
               </li>
             ))}
           </ol>
