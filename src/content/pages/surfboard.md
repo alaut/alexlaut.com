@@ -4,13 +4,23 @@ kind: 'project'
 date: 2025-04-13
 description: 'A surfboard shape defined by an implicit function, previewed in 3D and cut as a laser-cut rib-and-stringer frame.'
 repo: 'https://github.com/alaut/surfboard'
+updated: 2026-12-23
 ---
 
-A surfboard is defined implicitly by `F(x, y, z) < 0`, previewed in 3D with a slider per parameter, and cut as a laser-cut frame: ribs cross-lapped onto a stringer that carries the rocker, skinned afterwards.
+Implicit Surfboard defines a surfboard as the region $F(x, y, z) < 0$ of an implicit function, previews it in 3D with a slider per parameter, and cuts it as a laser-cut frame: ribs cross-lapped onto a stringer that carries the rocker, skinned afterwards. The input is one Python file per design with the shape and fabrication parameters. The outputs are an HTML 3D view and DXF cut sheets. 3D views, rotate and zoom by touch: [shorty](/surfboard/designs/shorty.html), [longboard](/surfboard/designs/longboard.html). Source: [github.com/alaut/surfboard](https://github.com/alaut/surfboard).
 
-![Rotating surfboard model](/assets/surfboard/xy.gif)
+Fig. 1 shows the cross-section of the board along its length.
 
-3D, rotate and zoom by touch: [shorty](/surfboard/designs/shorty.html) · [longboard](/surfboard/designs/longboard.html)
+<figure>
+<img src="/assets/surfboard/xy.gif" alt="Animated cross-sections of the surfboard in the x-y plane, in inches">
+<figcaption>
+
+**Fig. 1.** Cross-sections of the board in the $(x, y)$ plane, in inches, animated along its length.
+
+</figcaption>
+</figure>
+
+## Layout
 
 | folder     | contents                                                                                                                      |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -19,18 +29,34 @@ A surfboard is defined implicitly by `F(x, y, z) < 0`, previewed in 3D with a sl
 | `tests/`   | dimensions, ellipsoid volume and area, slot mating, DXF round trip                                                            |
 | `legacy/`  | earlier parametric-surface version                                                                                            |
 
+## Usage
+
 ```
 pip install -r requirements.txt
 python -m designs.shorty   # shorty.html, sliders, frame view, shorty.0.dxf
 python -m tests.test_cut
 ```
 
-Sheet for the shorty, 44″ × 30″ bed, layers `CUT` and `ENGRAVE`:
+Fig. 2 shows the cut sheet for the shorty.
 
-![Laser-cut sheet layout](/assets/surfboard/sheet.png)
+<figure>
+<img src="/assets/surfboard/sheet.png" alt="Laser-cut sheet with eleven labeled ribs and a two-piece stringer">
+<figcaption>
 
-Earlier stacked-slice layout:
+**Fig. 2.** Cut sheet for the shorty on a 44″ × 30″ bed, layers `CUT` and `ENGRAVE`: ribs R0–R10 with stringer slots, and the stringer in two parts, S0 and S1, joined by a dovetail.
 
-![Stacked-slice layout](/assets/surfboard/image.png)
+</figcaption>
+</figure>
 
-Earlier parametric-surface version: [legacy](https://github.com/alaut/surfboard/tree/master/legacy)
+## Earlier versions
+
+An earlier layout cut the board as stacked slices (Fig. 3). An earlier version defined the shape by parametric surfaces: [legacy](https://github.com/alaut/surfboard/tree/master/legacy).
+
+<figure>
+<img src="/assets/surfboard/image.png" alt="DXF viewer showing many board slices nested in columns">
+<figcaption>
+
+**Fig. 3.** Earlier stacked-slice layout, `board.dxf`, in a DXF viewer.
+
+</figcaption>
+</figure>

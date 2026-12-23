@@ -6,7 +6,13 @@ import { getCollection } from 'astro:content';
 const pages = await getCollection('pages');
 const projectOrder = ['sylt', 'apres', 'filter-pack', 'surfboard'];
 const projects = projectOrder.map((id) => pages.find((p) => p.id === id)!);
-const notes = pages.filter((p) => p.data.kind === 'note').sort((a, b) => a.data.title.localeCompare(b.data.title));
+const seriesOrder = ['Beam dynamics', 'Geometry', 'Mathematics', 'Finance'] as const;
+const noteSeries = seriesOrder.map((name) => ({
+  name,
+  notes: pages
+    .filter((p) => p.data.kind === 'note' && p.data.series === name)
+    .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)),
+}));
 
 const capabilities = [
   {
@@ -98,7 +104,7 @@ const publications = [
 ];
 
 const reports = [
-  { title: 'Longitudinal Space Charge Modeling in the CERN PS', meta: "Laut, 2021 · Master's thesis, Université Paris-Saclay", href: 'https://drive.google.com/open?id=1TPaVWdmchktroe1Nj694kba4lzYb13kg' },
+  { title: 'Longitudinal Space Charge Modeling in the CERN PS', meta: "Laut, 2021 · Master's thesis, Université Paris-Saclay", href: 'https://repository.cern/records/msatz-yn239' },
   { title: 'Design of a Homogeneous Hybrid Magnet for NMR Spectroscopy', meta: 'Laut et al. · report', href: 'https://drive.google.com/open?id=1XIjQKoR8PM5GfFx86lYtWZvwlAOljZfE' },
   { title: 'Nuclear Forensics as a Digital Library Search Problem', meta: 'Laut et al. · poster, UC Berkeley', href: 'https://drive.google.com/open?id=1XeDgURglrrwIZoawUqXlumqYazt8Z_os' },
   { title: 'Utilization of Neutron Activation Analysis for Purposes of Identifying Neutron Capture Cross Sections', meta: 'Laut, 2014 · internship report, CEA Cadarache', href: 'https://drive.google.com/open?id=1XlHlciurUm4A0ZexwFQKezoCLLl3rHbr' },
@@ -140,7 +146,7 @@ const links = [
       <a href="#works">Works</a>
       <a href="#outside">Outside</a>
       <a href="#contact">Contact</a>
-      <a href="/yolo">YOLO</a>
+      <a href="/yolo">Leverage</a>
       <a href={resume} rel="noopener">Resume</a>
     </nav>
   </header>
@@ -238,9 +244,14 @@ const links = [
     <section id="notes" class="wrap section">
       <p class="eyebrow">Notes</p>
       <h2>Derivations</h2>
-      <ul class="entries">
-        {notes.map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a></li>)}
-      </ul>
+      {noteSeries.map((s) => (
+        <div class="series">
+          <h3>{s.name}</h3>
+          <ol class="entries">
+            {s.notes.map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a><p>{p.data.description}</p></li>)}
+          </ol>
+        </div>
+      ))}
     </section>
 
     <section id="works" class="wrap section">
@@ -461,6 +472,7 @@ const links = [
   .entries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
   .entries li { padding-block: 0.8rem; border-top: 1px solid var(--line); }
   .entries a, .entries strong { font-family: var(--font-display); font-weight: 600; }
+  .series h3 { font: 400 .75rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 1.25rem 0 .25rem; }
   .entries p { margin: 0.2rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
 
   .works-grid {

@@ -3,84 +3,126 @@ title: 'Möller–Trumbore Intersection Algorithm'
 kind: 'sub'
 date: 2021-04-23
 parent: 'apres'
+order: 1
+description: 'Segment-triangle intersection test by signed tetrahedron volumes, as used by apres to cast rays onto vacuum-chamber meshes.'
+updated: 2026-12-23
 ---
 
-This algorithm can efficiently detect and ccompute the intersections of a ray __q__ through a face __p__. Each ray is defined in 3-space as the trajectory from $q_1$ to $q_2$ such that our general ray matrix **q** with shape $[2 \times 3 \times \rm{nr}]$ is defined by such:
+[apres](/apres) finds where rays cast from the reference orbit meet the triangular faces of a vacuum-chamber mesh. This page gives the intersection test of Möller and Trumbore [1], written in terms of signed tetrahedron volumes: the definition of rays and faces, the intersection condition, and the intersection point. The function `intersect_line_triangle` in `apres.algorithms` evaluates it for arrays of rays and faces.
+
+## Rays and faces
+
+Each ray is the segment from $q_1$ to $q_2$. Ray $k$ is stored as the matrix whose rows are its end points,
 
 $$
-q_k =\begin{bmatrix}q_1\\q_2\end{bmatrix}_k = \begin{bmatrix}
-q_{1,x} & q_{1,y} & q_{1,y} \\
-q_{2,x} & q_{2,y} & q_{2,z} \\
+q_k = \begin{bmatrix}
+q_{1,x} & q_{1,y} & q_{1,z}\\
+q_{2,x} & q_{2,y} & q_{2,z}
 \end{bmatrix}_k
+\tag{1}
 $$
 
-The faces **p** are defined by the 3 vertices in 3-space with shape $[3 \times 3 \times \rm{nt}]$:
+so that $n_r$ rays form an array of shape $2 \times 3 \times n_r$. Face $k$ is the triangle with vertices $p_1$, $p_2$, $p_3$,
 
 $$
-p_k = 
-\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix}_k = \begin{bmatrix}
-p_{1,x} & p_{1,y} & p_{1,z} \\
-p_{2,x} & p_{2,y} & p_{2,z} \\
-p_{3,x} & p_{3,y} & p_{3,z} \\
+p_k = \begin{bmatrix}
+p_{1,x} & p_{1,y} & p_{1,z}\\
+p_{2,x} & p_{2,y} & p_{2,z}\\
+p_{3,x} & p_{3,y} & p_{3,z}
 \end{bmatrix}_k
+\tag{2}
 $$
 
-The interaction between a ray and a face can be defined as __intersecting__ and __non-intersecting__:
+and $n_t$ faces form an array of shape $3 \times 3 \times n_t$.
 
-![signed_volumes](/assets/apres/moller_trumbore.drawio.svg)
+## Signed volumes
 
-The volume of a tetrahedron is defined by:
-
-$$
-\boxed{V(a, b, c, d) = \frac{(d-a) \cdot ((b-a) \times (c-a))}{6}}
-$$
-
-Therefore, the signed volumes are can be defined by:
+The signed volume $V(a, b, c, d)$ of the tetrahedron with vertices $a$, $b$, $c$, $d$ is
 
 $$
 \begin{aligned}
-s_1 = \text{sgn } V(q_1, p_1, p_2, p_3)\\
-s_2 = \text{sgn }V(q_2, p_1, p_2, p_3)\\
-s_3 = \text{sgn }V(q_1, q_2, p_1, p_2)\\
-s_4 = \text{sgn }V(q_1, q_2, p_2, p_3)\\
-s_5 = \text{sgn }V(q_1, q_2, p_3, p_1)\\
+V &= \tfrac{1}{6}\,(d - a)\cdot m\\
+m &= (b - a)\times(c - a)
 \end{aligned}
+\tag{3}
 $$
 
-Where $V(r_1, r_2, r_3, r_4)$ is the signed volume of the tetrahedron defined by __r__.
-
-And intersection exists if:
+Its sign gives the side of the plane through $a$, $b$, $c$ on which $d$ lies. Five such volumes classify a ray and a face (Fig. 1):
 
 $$
-s_1 \neq s_2 \quad \& \quad s_3 = s_4 \quad \& \quad s_4 = s_5
+\begin{aligned}
+s_1 &= \operatorname{sgn} V(q_1, p_1, p_2, p_3)\\
+s_2 &= \operatorname{sgn} V(q_2, p_1, p_2, p_3)\\
+s_3 &= \operatorname{sgn} V(q_1, q_2, p_1, p_2)\\
+s_4 &= \operatorname{sgn} V(q_1, q_2, p_2, p_3)\\
+s_5 &= \operatorname{sgn} V(q_1, q_2, p_3, p_1)
+\end{aligned}
+\tag{4}
 $$
 
-It is implied by $s_1 \neq s_2$ that $q_1$ and $q_2$ lay on opposite sides of $p_k$
+<figure>
+<img src="/assets/apres/moller_trumbore.drawio.svg" alt="Two diagrams of a segment q1 q2 and a triangle p1 p2 p3, one where the segment passes through the triangle and one where it misses, with dashed edges forming tetrahedra">
+<figcaption>
 
-in which case the intersection point $q_0$ is then given by:
+**Fig. 1.** Segment $q_1q_2$ (solid red) and triangle $p_1p_2p_3$ (green), intersecting (left) and non-intersecting (right). Dashed lines from $q_1$ (blue) and $q_2$ (dark red) to the vertices outline the tetrahedra of (4).
+
+</figcaption>
+</figure>
+
+## Intersection condition
+
+The segment intersects the face if
 
 $$
-q_0 = q_1 + t (q_2-q_1)
+s_1 \neq s_2, \quad s_3 = s_4 = s_5 .
+\tag{5}
 $$
 
-where:
+The first condition places $q_1$ and $q_2$ on opposite sides of the plane of the face. The second requires the line through $q_1$ and $q_2$ to pass all three edges of the face with the same orientation, that is, through its interior. Condition (5) is the test of [1] in another form: by Cramer's rule, the parameter $t$ along the segment and the barycentric coordinates $u$, $v$ of the crossing point are ratios of the same scalar triple products, and $0 \le t \le 1$, $u \ge 0$, $v \ge 0$, $u + v \le 1$ reduce to (5).
+
+## Intersection point
+
+The segment crosses the plane of the face at
 
 $$
-n = (p_2-p_1) \times (p_3-p_1)
+q_0 = q_1 + t\,(q_2 - q_1)
+\tag{6}
 $$
 
+with
+
 $$
-t = \frac{(p_1-q_1) \cdot n}{(q_2-q_1) \cdot n}
+\begin{aligned}
+t &= \frac{(p_1 - q_1)\cdot n}{(q_2 - q_1)\cdot n}\\
+n &= (p_2 - p_1)\times(p_3 - p_1)
+\end{aligned}
+\tag{7}
 $$
 
-# Examples
+where $n$ is normal to the face. When a ray crosses several faces, apres keeps the intersection with the smallest $t$, the one nearest $q_1$.
 
-## Spherical Shell
+## Examples
 
-And example of the algorithm tracing through a spherical shell can be realized as follows:
+Fig. 2 shows rays cast from the center of a spherical shell, and Fig. 3 rays cast through a more complex mesh.
 
-![Rays traced through a spherical shell](/assets/apres/shell.png)
+<figure>
+<img src="/assets/apres/shell.png" alt="Red rays cast radially from the center of a translucent spherical shell mesh, with markers at the intersections">
+<figcaption>
 
-We can also apply to more complicated shapes
+**Fig. 2.** Rays (red) cast from the center of a spherical-shell mesh, with the intersected faces and intersection points marked.
 
-![Horned Volute](/assets/apres/volute.png)
+</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/apres/volute.png" alt="Red rays cast from a point inside a volute-shaped mesh">
+<figcaption>
+
+**Fig. 3.** Rays (red) cast from a point inside a volute mesh.
+
+</figcaption>
+</figure>
+
+## References
+
+1. T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection," *J. Graph. Tools*, vol. 2, no. 1, pp. 21–28, 1997, doi: [10.1080/10867651.1997.10487468](https://doi.org/10.1080/10867651.1997.10487468).

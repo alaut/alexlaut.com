@@ -152,7 +152,7 @@ def twiss_ellipse():
     ax.text(*(0.55 * b * eb - 0.13 * ea), r"$b$", fontsize=FS, color=INK, ha="center", va="center")
     th = np.linspace(0, psi, 60)
     ax.plot(0.55 * np.cos(th), 0.55 * np.sin(th), color=INK2, lw=THIN)
-    ax.text(0.68 * np.cos(psi / 2), 0.68 * np.sin(psi / 2), r"$\psi$", fontsize=FS, color=INK, ha="left", va="center")
+    ax.text(0.68 * np.cos(psi / 2), 0.68 * np.sin(psi / 2), r"$\Theta$", fontsize=FS, color=INK, ha="left", va="center")
 
     # extents sqrt(eps beta) and sqrt(eps gamma) of the matched ellipse
     ue, upe = np.sqrt(eps * beta), np.sqrt(eps * gamma)

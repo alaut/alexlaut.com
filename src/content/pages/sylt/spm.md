@@ -1,149 +1,96 @@
 ---
-title: 'Single Particle Motion'
+title: 'sylt: Longitudinal Tracking'
 kind: 'sub'
 date: 2021-12-02
+updated: 2026-12-23
 parent: 'sylt'
+order: 1
 ---
 
-This page summarizes the longitudinal equations of motion that sylt integrates and the dependence of the synchrotron frequency on oscillation amplitude. [Longitudinal Beam Dynamics](/notes/lbd) gives the full derivation, the separatrix and the bucket height. Quantities are in SI units; with energies in electronvolts, $q$ is the charge number. The subscript $s$ denotes the synchronous particle.
+This page documents the longitudinal model that [sylt](/sylt) implements in `sylt/tracking.py`: the one-turn map, the RF voltage, the loss criterion, the matched energy spread and the initial distribution. The ring has one RF system, and the synchronous energy $E_s$, slip factor $\eta$ and gap voltage $V_g$ stay fixed during a run. [Longitudinal Beam Dynamics](/notes/lbd) derives the equations used here. Notation follows [Notation and Conventions](/notes/notation). The code stores energies in electronvolts, so $q$ is the charge number and $qV$ is an energy in eV.
 
-## Equations of motion
+## One-turn map
 
-A particle is described by its arrival time and energy relative to the synchronous particle,
-
-$$
-\tau = t - t_s, \qquad w = W - W_s ,
-$$
-
-so that $\tau > 0$ means the particle arrives late. On each passage through an RF gap of peak voltage $V_g$ it gains
-
-$$
-\Delta W = qV_g\sin\varphi, \qquad \varphi = h\omega_s t ,
-$$
-
-where $h$ is the harmonic number and $\omega_s = 2\pi/T_s$ is the angular revolution frequency of the synchronous particle. Spreading the kick over one revolution period $T_s$ gives the smoothed rate
-
-$$
-\dot{w} = \frac{qV_g}{T_s}\left(\sin\varphi - \sin\varphi_s\right) ,
-$$
-
-which holds when one synchrotron oscillation spans many turns, $\Omega_s \ll \omega_s$.
-
-The revolution period depends on momentum through the path length $C$ and the speed $\beta c$:
-
-$$
-\frac{dT}{T} = \frac{dC}{C} - \frac{d\beta}{\beta} .
-$$
-
-With the momentum compaction $\alpha_c = (dC/C)/(dp/p)$ and $d\beta/\beta = \gamma^{-2}\,dp/p$,
-
-$$
-\frac{dT}{T} = \eta\,\frac{dp}{p}, \qquad \eta = \alpha_c - \frac{1}{\gamma^2} ,
-$$
-
-where $\eta$ is the slip factor. Since $dp/p = \beta^{-2}\,dE/E$, a particle with energy offset $w$ arrives later by $\eta T_sw/(\beta_s^2E_s)$ on each turn. The equations of motion are
-
-$$
-\boxed{\dot{\tau} = \kappa w, \qquad \dot{w} = \frac{qV_g}{T_s}\,g(\phi)}
-$$
-
-with
-
-$$
-\begin{gathered}
-\kappa = \frac{\eta}{\beta_s^2E_s}, \qquad \phi = \varphi - \varphi_s = h\omega_s\tau, \\
-g(\phi) = \sin(\varphi_s + \phi) - \sin\varphi_s .
-\end{gathered}
-$$
-
-Here $g(\phi)$ is the RF waveform; the space-charge geometry factor $g$ on the [space charge](/sylt/sc) page is a different quantity.
-
-## Synchrotron frequency
-
-For $|\phi| \ll 1$, $g(\phi) \approx \phi\cos\varphi_s = h\omega_s\tau\cos\varphi_s$. Differentiating $\dot{\tau}$, substituting $\dot{w}$ and using $T_s = 2\pi/\omega_s$ gives
-
-$$
-\begin{gathered}
-\ddot{\tau} + \Omega_s^2\tau = 0, \\
-\Omega_s^2 = -\frac{h\omega_s^2\eta\,qV_g\cos\varphi_s}{2\pi\beta_s^2E_s} .
-\end{gathered}
-$$
-
-The motion is stable when $\Omega_s^2 > 0$, that is $\eta\cos\varphi_s < 0$: $0 \le \varphi_s < \pi/2$ below transition ($\eta < 0$) and $\pi/2 < \varphi_s \le \pi$ above it. A particle of amplitude $\hat{\tau}$ follows the upright ellipse
-
-$$
-\begin{gathered}
-\tau = \hat{\tau}\cos\Omega_st, \qquad w = \hat{w}\sin\Omega_st, \\
-\hat{w} = -\frac{\Omega_s\hat{\tau}}{\kappa} .
-\end{gathered}
-$$
-
-## Hamiltonian
-
-The equations of motion follow from $\dot{\tau} = \partial H/\partial w$ and $\dot{w} = -\partial H/\partial\tau$ with
-
-$$
-H(\tau, w) = \frac{1}{2}\kappa w^2 - \frac{q}{T_s}\int_0^\tau V(\tau')\,d\tau' ,
-$$
-
-where $V(\tau) = V_g\,g(\phi)$ is the voltage relative to that seen by the synchronous particle. Any other voltage, such as the space-charge voltage, adds to $V$. In the phase coordinate,
-
-$$
-H(\phi, w) = \frac{1}{2}\kappa w^2 - \frac{qV_g}{2\pi h}\,G(\phi) ,
-$$
+`Tracker` evaluates $\eta = 1/\gamma_t^2 - 1/\gamma_s^2$, $\kappa = \eta/(\beta_s^2E_s)$, $\omega_s = \beta_sc/R$, $T_s = 2\pi/\omega_s$ and $\Omega_s$ once, at construction. Each call of `track()` applies a kick at the RF gap followed by a drift around the ring:
 
 $$
 \begin{aligned}
-G(\phi) &= \int_0^\phi g\,d\phi' \\
-&= \cos\varphi_s - \cos(\varphi_s + \phi) \\
-&\quad - \phi\sin\varphi_s .
+w_{i+1} &= w_i + q\left(V_{rf} + V_{sc}\right)\\
+\tau_{i+1} &= \tau_i + \kappa T_sw_{i+1}
 \end{aligned}
+\tag{1}
 $$
 
-## Synchrotron frequency spread
+where $i$ counts turns and both voltages are evaluated with the coordinates of turn $i$. The space-charge voltage $V_{sc}$ of [sylt: Space-Charge Voltage](/sylt/sc) enters only when the bunch intensity $N_b > 0$. Before the kick, `track()` updates the bunch moments $\langle\tau\rangle$, $\langle w\rangle$, $\sigma_\tau$ and $\sigma_w$ that the space-charge model uses, unless `FROZEN_MEAN` or `FROZEN_WIDTH` is set.
 
-$H$ is conserved. At a turning point $\hat{\phi}$ of the phase oscillation $w = 0$, so $H = -(qV_g/2\pi h)\,G(\hat{\phi})$ and
+The smooth equations of motion in [Longitudinal Beam Dynamics](/notes/lbd) are the limit of (1) for $\Omega_sT_s \ll 1$. With $V = V_{rf}(\tau)$ each line of (1) is a shear of unit Jacobian, so the map preserves phase-space area. Linearized about $\tau = 0$, the map has trace $2 - (\Omega_sT_s)^2$: it advances the oscillation phase per turn by $2\arcsin(\Omega_sT_s/2) = \Omega_sT_s[1 + (\Omega_sT_s)^2/24 + \cdots]$ and is stable for $\Omega_sT_s < 2$. For the default `Ring()` ($R = 100$ m, $h = 8$, $V_g = 80$ kV, $\gamma_t = 6.1$) and protons at $E_s = 2.938$ GeV, $\Omega_sT_s = 0.011$.
 
-$$
-w^2 = \frac{qV_g}{\pi h\kappa}\left[G(\phi) - G(\hat{\phi})\right] .
-$$
+## RF voltage
 
-With $\dot{\phi} = h\omega_s\kappa w$ and the expression for $\Omega_s^2$,
-
-$$
-\begin{gathered}
-\dot{\phi}^2 = 2\Omega_s^2\left[W(\hat{\phi}) - W(\phi)\right], \\
-W(\phi) = \frac{G(\phi)}{\cos\varphi_s} .
-\end{gathered}
-$$
-
-The oscillation period is $\oint d\phi/|\dot{\phi}|$, so the synchrotron frequency normalized to its small-amplitude value is
+`V_RF()` returns the RF voltage relative to that seen by the synchronous particle,
 
 $$
 \begin{aligned}
-\mu = \frac{\Omega}{\Omega_s} &= \frac{2\pi}{\Omega_s}\left[\oint\frac{d\phi}{|\dot{\phi}|}\right]^{-1} \\
-&= 2\pi\left[\oint\frac{d\phi}{\sqrt{2\,\Delta W}}\right]^{-1}, \\
-\Delta W &= W(\hat{\phi}) - W(\phi) .
+V_{rf}(\tau) &= V_g\left[\sin(h\omega_s\tau + \varphi_s) - \sin\varphi_s\right]\\
+&= V_gF(h\omega_s\tau)
 \end{aligned}
+\tag{2}
 $$
 
-In a stationary bucket, $\varphi_s = 0$, $W(\phi) = 1 - \cos\phi$ and the orbit is symmetric about $\phi = 0$. The substitution $\sin(\phi/2) = k\sin\theta$ reduces the integral to the complete elliptic integral of the first kind $K(k)$:
+with $\varphi_s = 0$ by default. The code does not add the synchronous gain $qV_g\sin\varphi_s$ to $E_s$; a run with $\varphi_s \ne 0$ models acceleration with $E_s$, $\eta$ and $\kappa$ frozen at their initial values.
+
+## Hamiltonian and losses
+
+`H()` returns the Hamiltonian of the smooth equations,
 
 $$
-\mu = \frac{\pi}{2K(k)}, \qquad k = \sin\frac{\hat{\phi}}{2} ,
+H(\tau, w) = \frac{1}{2}\kappa w^2 - \frac{qV_g}{2\pi h}\,G(h\omega_s\tau)
+\tag{3}
 $$
 
+with $G(\phi) = \cos\varphi_s - \cos(\varphi_s + \phi) - \phi\sin\varphi_s$. `clean()` sets $\tau$ and $w$ to NaN for every particle with
+
 $$
-\mu = 1 - \frac{\hat{\phi}^2}{16} + O(\hat{\phi}^4) .
+\begin{gathered}
+H(\tau, w) < H(\hat{\tau}_b, 0)\ \text{ or }\ \lvert\tau\rvert > \hat{\tau}_b,\\
+\hat{\tau}_b = \frac{T_s}{2h} .
+\end{gathered}
+\tag{4}
 $$
 
-The frequency falls with amplitude and reaches zero at the separatrix, $\hat{\phi} = \pi$ (Fig. 1). The particles of a bunch therefore oscillate at a spread of frequencies set by their amplitude distribution. For $\varphi_s \ne 0$ the orbit is asymmetric and $\mu$ follows from numerical quadrature of the integral above.
+At $\hat{\tau}_b$ the phase is $\phi = \pi$. For $\varphi_s = 0$ this is the unstable fixed point, $H(\hat{\tau}_b, 0) = -qV_g/(\pi h)$ is the separatrix value, and below transition ($\kappa < 0$) $H$ exceeds it inside the bucket. The first condition then removes particles outside the separatrix, and the second those in adjacent buckets, where $H$ repeats with period $2\pi$ in $\phi$. For $\varphi_s \ne 0$ the unstable fixed point moves to $\phi = \pi - 2\varphi_s$, and above transition the inequality reverses; (4) is exact only for $\varphi_s = 0$ below transition. `track()` does not call `clean()`, so particles are removed only when the user calls it.
 
-<figure>
-<img src="/assets/sylt/tune_spread.svg" alt="Normalized synchrotron frequency against phase amplitude in a stationary bucket, exact and quadratic approximation">
-<figcaption>
+## Matched energy spread
 
-**Fig. 1.** Normalized synchrotron frequency $\mu = \Omega/\Omega_s$ against phase amplitude $\hat{\phi}$ in a stationary bucket ($\varphi_s = 0$): exact result $\pi/2K(k)$ and the quadratic approximation. From [sylt_figures.py](https://github.com/alaut/alexlaut.com/blob/master/scripts/sylt_figures.py).
+Given a bunch length $\sigma_\tau$, `match()` sets $\sigma_w$ to the energy deviation at $\phi = 0$ on the orbit whose turning point is $\sigma_\phi = h\omega_s\sigma_\tau$. Equating $H(\sigma_\tau, 0)$ and $H(0, \sigma_w)$ from (3) gives
 
-</figcaption>
-</figure>
+$$
+\begin{aligned}
+\sigma_w^2 &= -\frac{qV_g}{\pi h\kappa}\,G(\sigma_\phi)\\
+&= \frac{qV_g}{\pi h\lvert\kappa\rvert}\left(1 - \cos\sigma_\phi\right)
+\end{aligned}
+\tag{5}
+$$
+
+where the second line, the expression in the code, uses $G(\phi) = 1 - \cos\phi$ for $\varphi_s = 0$ and $\kappa < 0$. It also holds for $\varphi_s = \pi$ above transition; the code ignores $\varphi_s$. For $\sigma_\phi \ll 1$, (5) reduces to $\sigma_w = \Omega_s\sigma_\tau/\lvert\kappa\rvert$, the aspect ratio of the small-amplitude ellipse, so a distribution with elliptical level curves of that aspect ratio is stationary. At finite $\sigma_\phi$ the orbits are not ellipses, and the elliptical distribution (6) is matched only in the limit $\sigma_\phi \to 0$. The argument `k` then mismatches the bunch on purpose, $\sigma_\tau \to (1 + k)\sigma_\tau$ and $\sigma_w \to (1 - k)\sigma_w$, and `match()` resamples the distribution. For plotting, `separatrix()` evaluates the same level set, $w = \pm\Omega_s\sqrt{2[U(\hat{\phi}) - U(\phi)]}/(h\omega_s\lvert\kappa\rvert)$, with the default $\hat{\phi} = \pi - \varphi_s$, the separatrix for $\varphi_s = 0$.
+
+## Initial distribution
+
+`Bunch()` draws `n` macroparticles from `bivariate_binomial()`, which samples the phase-space density
+
+$$
+\begin{gathered}
+f(\tau, w) \propto \left(1 - \frac{\rho^2}{\hat{\rho}^2}\right)^{m - 1/2},\\
+\rho^2 = \frac{\tau^2}{\sigma_\tau^2} + \frac{w^2}{\sigma_w^2}
+\end{gathered}
+\tag{6}
+$$
+
+for $\rho < \hat{\rho}$, centered on $\tau = w = 0$, with
+
+$$
+\hat{\rho}^2 = \frac{(2m + 2)(m + 4)}{m + 3}
+\tag{7}
+$$
+
+and $m = 1.1$ by default (`mu_l`). Integrating $(1 - x^2 - y^2)^{m - 1/2}$ over $y$ gives a multiple of $(1 - x^2)^m$, so both projections of (6) are [binomial distributions](/notes/binomial) of exponent $m$, with full widths $2\hat{\rho}\sigma_\tau$ and $2\hat{\rho}\sigma_w$ and rms widths $\hat{\rho}\sigma_\tau/\sqrt{2m + 3}$ and $\hat{\rho}\sigma_w/\sqrt{2m + 3}$. For $m = 1$, $\hat{\rho}^2 = 2m + 3 = 5$ and the rms widths equal $\sigma_\tau$ and $\sigma_w$; for $m = 1.1$ they exceed them by 0.23%. The same exponent sets the binomial line density that the space-charge model differentiates.

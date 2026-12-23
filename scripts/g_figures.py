@@ -5,7 +5,7 @@
     g_profiles.svg  transverse density and geometry factor g(r) of uniform,
                     parabolic and Gaussian beams of equal rms size
 
-Geometry factor (SI), E_z = -g(r) / (2 pi eps0 gamma^2) dlambda/dz:
+Geometry factor (SI), E_z = -g(r) / (2 pi eps0 gamma_s^2) dlambda_z/dz:
 
     g(r) = int_r^b f(r')/r' dr',   f(r) = enclosed fraction of the line charge
 """
@@ -108,10 +108,10 @@ def geometry():
         ax.text(zz, -0.16, s, fontsize=fs, ha="center", va="top", color=INK)
 
     # beam labels
-    ax.text(2.7, r / 2, r"$\lambda(z)$", fontsize=fs, ha="center", va="center", color="#5e2f12")
+    ax.text(2.7, r / 2, r"$\lambda_z(z)$", fontsize=fs, ha="center", va="center", color="#5e2f12")
     ax.annotate("", xy=(z1 - 0.15, a / 2), xytext=(z1 - 1.25, a / 2),
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2, mutation_scale=12))
-    ax.text(z1 - 0.7, a / 2 + 0.12, r"$v=\beta c$", fontsize=fs, ha="center", va="bottom", color=INK)
+    ax.text(z1 - 0.7, a / 2 + 0.12, r"$v=\beta_s c$", fontsize=fs, ha="center", va="bottom", color=INK)
 
     ax.set_xlim(z0 - 0.6, z1 + 0.9)
     ax.set_ylim(-0.75, b + 0.75)

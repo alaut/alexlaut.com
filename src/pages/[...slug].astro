@@ -4,11 +4,24 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  return (await getCollection('pages')).map((page) => ({ params: { slug: page.id }, props: { page } }));
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page, pages } }));
 }
-const { page } = Astro.props;
-const { title, description, date, repo, parent } = page.data;
+const { page, pages } = Astro.props;
+const { title, description, date, updated, repo, parent, series } = page.data;
 const { Content } = await render(page);
+
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const parentPage = parent ? pages.find((p) => p.id === parent) : undefined;
+
+// Pages read in sequence: a note within its series, a sub-page within its parent project.
+const siblings = pages
+  .filter((p) => (parent ? p.data.parent === parent : series && p.data.series === series))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const i = siblings.findIndex((p) => p.id === page.id);
+const prev = i > 0 ? siblings[i - 1] : undefined;
+const next = i >= 0 && i < siblings.length - 1 ? siblings[i + 1] : undefined;
 ---
 <Base title={`${title} | Alex Laut`} description={description ?? `${title}, notes by Alex Laut.`}>
   <header class="top wrap">
@@ -16,28 +29,42 @@ const { Content } = await render(page);
     <nav aria-label="Site">
       <a href="/#projects">Projects</a>
       <a href="/#notes">Notes</a>
-      <a href="/yolo">YOLO</a>
+      <a href="/yolo">Leverage</a>
     </nav>
   </header>
   <main class="wrap">
     <article>
-      {parent && <p class="up"><a href={`/${parent}`}>{parent}</a></p>}
+      {parentPage && <p class="up"><a href={`/${parentPage.id}`}>{parentPage.data.title}</a></p>}
+      {!parentPage && series && <p class="up"><a href="/#notes">Notes</a> · {series}</p>}
       <h1>{title}</h1>
       <p class="meta">
-        {date && <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>}
+        {date && <time datetime={iso(date)}>{fmt(date)}</time>}
+        {updated && <span>Revised <time datetime={iso(updated)}>{fmt(updated)}</time></span>}
         {repo && <a href={repo}>Source on GitHub</a>}
       </p>
       <Content />
+      {(prev || next) && (
+        <nav class="pager" aria-label="Series">
+          {prev ? <a class="prev" href={`/${prev.id}`}><span>Previous</span>{prev.data.title}</a> : <span />}
+          {next && <a class="next" href={`/${next.id}`}><span>Next</span>{next.data.title}</a>}
+        </nav>
+      )}
     </article>
   </main>
+  <footer class="wrap">
+    <a href="/">Alex Laut</a>
+    <a href="https://github.com/alaut" rel="me noopener">GitHub</a>
+    <a href="https://linkedin.com/in/alaut" rel="me noopener">LinkedIn</a>
+    <span>© {new Date().getFullYear()}</span>
+  </footer>
 </Base>
 
 <style is:global>
-  article { max-width: 46rem; margin: auto; padding-block: 2.5rem 4rem; }
+  article { max-width: 46rem; margin: auto; padding-block: 2.5rem 3rem; }
   article h1 { font-size: clamp(2rem, 5vw, 3rem); }
   article h2 { font-size: 1.6rem; margin: 3rem 0 .75rem; }
   article h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-  .up { margin: 0 0 .5rem; }
+  .up { margin: 0 0 .5rem; font: .8125rem var(--font-mono); color: var(--ink-2); }
   .meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 2rem; color: var(--ink-2); }
   article img { margin: 1.5rem auto; height: auto; background: #fff; padding: .5rem; border: 1px solid var(--frame); }
   article figure { margin: 1.75rem 0; }
@@ -47,6 +74,17 @@ const { Content } = await render(page);
   article figcaption strong { font-weight: 600; color: var(--ink); }
   .katex-display { overflow: auto hidden; padding-block: .25rem; }
   article :not(.katex-display) > .katex { white-space: normal; }
+  /* Equation numbers: right margin on wide screens, own line below the equation on phones. */
+  .katex-display > .katex > .katex-html:has(> .tag) { padding-inline: 2.6em; }
+  @media (max-width: 40rem) {
+    .katex-display > .katex > .katex-html:has(> .tag) { padding-inline: 0; }
+    .katex-display > .katex > .katex-html > .tag { position: static; display: block; text-align: right; line-height: 1; }
+    .katex-display > .katex > .katex-html > .tag > .strut { display: none; }
+  }
+  /* IEEE reference list: an ordered list after the References heading, marked [n]. */
+  article h2#references + ol { list-style: none; counter-reset: ref; padding-left: 2.4em; font-size: .9375rem; }
+  article h2#references + ol > li { counter-increment: ref; position: relative; margin-bottom: .5rem; overflow-wrap: anywhere; }
+  article h2#references + ol > li::before { content: '[' counter(ref) ']'; position: absolute; left: -2.4em; color: var(--ink-2); }
   article pre { overflow-x: auto; padding: 1rem; font: .875rem/1.55 var(--font-mono); }
   article :not(pre) > code { font: .9em var(--font-mono); }
   article details { border: 1px solid var(--line); background: var(--surface); padding: .5rem 1rem; margin-block: 1rem; }
@@ -71,7 +109,15 @@ const { Content } = await render(page);
 <style>
   .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .wordmark { font: 700 1.125rem var(--font-display); color: var(--ink); text-decoration: none; }
-  nav { display: flex; gap: 1.5rem; }
-  nav a { font: .8125rem var(--font-mono); text-decoration: none; color: var(--ink-2); padding-block: .5rem; }
-  nav a:hover { color: var(--copper); }
+  nav[aria-label='Site'] { display: flex; gap: 1.5rem; }
+  nav[aria-label='Site'] a { font: .8125rem var(--font-mono); text-decoration: none; color: var(--ink-2); padding-block: .5rem; }
+  nav[aria-label='Site'] a:hover { color: var(--copper); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .pager a { display: flex; flex-direction: column; gap: .2rem; font: 600 1rem/1.3 var(--font-display); text-decoration: none; color: var(--ink); }
+  .pager a:hover { color: var(--copper); }
+  .pager span { font: 400 .75rem var(--font-mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
+  .pager .next { text-align: right; grid-column: 2; }
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); font: .8125rem var(--font-mono); color: var(--ink-2); }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--copper); }
 </style>

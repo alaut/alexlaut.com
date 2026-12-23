@@ -881,8 +881,8 @@ z
     </g>
    </g>
    <g id="text_16">
-    <!-- $\lambda(z)$ -->
-    <g style="fill: #5e2f12" transform="translate(99.989167 108.945043) scale(0.11 -0.11)">
+    <!-- $\lambda_z(z)$ -->
+    <g style="fill: #5e2f12" transform="translate(97.844167 108.945043) scale(0.11 -0.11)">
      <defs>
       <path id="Cmmi10-b8" d="M 325 109 
 Q 325 203 409 288 
@@ -909,9 +909,10 @@ z
 " transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Cmmi10-b8"/>
-     <use xlink:href="#Cmr10-28" transform="translate(58.300781 0)"/>
-     <use xlink:href="#Cmmi10-7a" transform="translate(97.119141 0)"/>
-     <use xlink:href="#Cmr10-29" transform="translate(143.603516 0)"/>
+     <use xlink:href="#Cmmi10-7a" transform="translate(58.300781 -17.00625) scale(0.7)"/>
+     <use xlink:href="#Cmr10-28" transform="translate(97.217187 0)"/>
+     <use xlink:href="#Cmmi10-7a" transform="translate(136.035547 0)"/>
+     <use xlink:href="#Cmr10-29" transform="translate(182.519922 0)"/>
     </g>
    </g>
    <g id="patch_4">
@@ -925,8 +926,8 @@ z
 " style="fill: #1d1915; stroke: #1d1915; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_17">
-    <!-- $v=\beta c$ -->
-    <g style="fill: #1d1915" transform="translate(290.561288 89.288938) scale(0.11 -0.11)">
+    <!-- $v=\beta_s c$ -->
+    <g style="fill: #1d1915" transform="translate(288.361288 89.288938) scale(0.11 -0.11)">
      <defs>
       <path id="Cmmi10-76" d="M 684 722 
 Q 684 866 718 1037 
@@ -1028,6 +1029,53 @@ Q 2550 2591 2472 2591
 Q 2181 2591 2106 2553 
 z
 " transform="scale(0.015625)"/>
+      <path id="Cmmi10-73" d="M 556 391 
+Q 728 97 1247 97 
+Q 1472 97 1675 173 
+Q 1878 250 2011 403 
+Q 2144 556 2144 775 
+Q 2144 941 2025 1047 
+Q 1906 1153 1734 1191 
+L 1388 1259 
+Q 1150 1319 997 1481 
+Q 844 1644 844 1875 
+Q 844 2159 998 2378 
+Q 1153 2597 1406 2712 
+Q 1659 2828 1931 2828 
+Q 2222 2828 2451 2689 
+Q 2681 2550 2681 2278 
+Q 2681 2131 2598 2018 
+Q 2516 1906 2369 1906 
+Q 2284 1906 2223 1961 
+Q 2163 2016 2163 2100 
+Q 2163 2175 2205 2245 
+Q 2247 2316 2317 2358 
+Q 2388 2400 2463 2400 
+Q 2406 2538 2251 2600 
+Q 2097 2663 1919 2663 
+Q 1756 2663 1593 2597 
+Q 1431 2531 1332 2404 
+Q 1234 2278 1234 2106 
+Q 1234 1991 1315 1903 
+Q 1397 1816 1516 1778 
+L 1888 1703 
+Q 2066 1666 2214 1570 
+Q 2363 1475 2448 1329 
+Q 2534 1184 2534 997 
+Q 2534 759 2401 528 
+Q 2269 297 2075 159 
+Q 1734 -72 1241 -72 
+Q 900 -72 615 84 
+Q 331 241 331 550 
+Q 331 725 432 854 
+Q 534 984 709 984 
+Q 813 984 883 921 
+Q 953 859 953 756 
+Q 953 609 843 500 
+Q 734 391 588 391 
+L 556 391 
+z
+" transform="scale(0.015625)"/>
       <path id="Cmmi10-63" d="M 750 763 
 Q 750 484 892 290 
 Q 1034 97 1300 97 
@@ -1065,7 +1113,8 @@ z
      <use xlink:href="#Cmmi10-76" transform="translate(0 0.484375)"/>
      <use xlink:href="#Cmr10-3d" transform="translate(65.947266 0.484375)"/>
      <use xlink:href="#Cmmi10-af" transform="translate(161.191406 0.484375)"/>
-     <use xlink:href="#Cmmi10-63" transform="translate(217.685547 0.484375)"/>
+     <use xlink:href="#Cmmi10-73" transform="translate(217.685547 -16.521875) scale(0.7)"/>
+     <use xlink:href="#Cmmi10-63" transform="translate(256.807031 0.484375)"/>
     </g>
    </g>
    <g id="patch_5">
