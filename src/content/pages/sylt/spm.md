@@ -5,188 +5,145 @@ date: 2021-12-02
 parent: 'sylt'
 ---
 
-## Equations of Motion
+This page summarizes the longitudinal equations of motion that sylt integrates and the dependence of the synchrotron frequency on oscillation amplitude. [Longitudinal Beam Dynamics](/notes/lbd) gives the full derivation, the separatrix and the bucket height. Quantities are in SI units; with energies in electronvolts, $q$ is the charge number. The subscript $s$ denotes the synchronous particle.
 
-Consider the relative time and energy coordinates
+## Equations of motion
 
-$$
-\tau = t-t_s\qquad w=W-W_s,
-$$
-
-where $t$ represents time and $W$ represents particle energy. Subscripted variables indicate the synchronous particle within a synchrotron.
-
-The particle __kick__
+A particle is described by its arrival time and energy relative to the synchronous particle,
 
 $$
-\Delta W = qV_g\sin\varphi,
+\tau = t - t_s, \qquad w = W - W_s ,
 $$
 
-describes the discrete energy gain of a particle passing through an RF gap of voltage $V_g$ with RF phase $\varphi=h\omega_st$, defined by the harmonic $h$ and angular revolution frequency $\omega_s$.
-
-Averaged across one synchrotron period $T_s$, the instantaneous relative energy gain can be given by
+so that $\tau > 0$ means the particle arrives late. On each passage through an RF gap of peak voltage $V_g$ it gains
 
 $$
-\dot{w}=\frac{\Delta w}{T_s} = \frac{qV_g}{T_s}(\sin\varphi-\sin\varphi_s).
+\Delta W = qV_g\sin\varphi, \qquad \varphi = h\omega_s t ,
 $$
 
-Using logarithmic derivatives, the relationship between revolution period $T$, path circumference $C$ and relative velocity $\beta$ can be described by
+where $h$ is the harmonic number and $\omega_s = 2\pi/T_s$ is the angular revolution frequency of the synchronous particle. Spreading the kick over one revolution period $T_s$ gives the smoothed rate
 
 $$
-\frac{dT}{T} = \frac{dC}{C} - \frac{d\beta}{\beta}.
+\dot{w} = \frac{qV_g}{T_s}\left(\sin\varphi - \sin\varphi_s\right) ,
 $$
 
-__Momentum compaction__ is defined as follows
+which holds when one synchrotron oscillation spans many turns, $\Omega_s \ll \omega_s$.
+
+The revolution period depends on momentum through the path length $C$ and the speed $\beta c$:
 
 $$
-\alpha \equiv \frac{dC/C}{dp/p} \equiv \frac{dR/R}{dp/p}.
+\frac{dT}{T} = \frac{dC}{C} - \frac{d\beta}{\beta} .
 $$
 
-Using the relationship
+With the momentum compaction $\alpha_c = (dC/C)/(dp/p)$ and $d\beta/\beta = \gamma^{-2}\,dp/p$,
 
 $$
-\frac{d\beta}{\beta} = \frac{1}{\gamma^2}\frac{dp}{p}
+\frac{dT}{T} = \eta\,\frac{dp}{p}, \qquad \eta = \alpha_c - \frac{1}{\gamma^2} ,
 $$
 
-if we subsitute for $dC/C$ and $d\beta/\beta$ we get
+where $\eta$ is the slip factor. Since $dp/p = \beta^{-2}\,dE/E$, a particle with energy offset $w$ arrives later by $\eta T_sw/(\beta_s^2E_s)$ on each turn. The equations of motion are
 
 $$
-\frac{dT}{T} = \left(\alpha - \frac{1}{\gamma^2}\right)\frac{dp}{p} = \eta\frac{dp}{p},
+\boxed{\dot{\tau} = \kappa w, \qquad \dot{w} = \frac{qV_g}{T_s}\,g(\phi)}
 $$
 
-where the __slippage factor__ is defined by
+with
 
 $$
-\eta =\alpha- \frac{1}{\gamma^2}.
+\begin{gathered}
+\kappa = \frac{\eta}{\beta_s^2E_s}, \qquad \phi = \varphi - \varphi_s = h\omega_s\tau, \\
+g(\phi) = \sin(\varphi_s + \phi) - \sin\varphi_s .
+\end{gathered}
 $$
 
-From
+Here $g(\phi)$ is the RF waveform; the space-charge geometry factor $g$ on the [space charge](/sylt/sc) page is a different quantity.
+
+## Synchrotron frequency
+
+For $|\phi| \ll 1$, $g(\phi) \approx \phi\cos\varphi_s = h\omega_s\tau\cos\varphi_s$. Differentiating $\dot{\tau}$, substituting $\dot{w}$ and using $T_s = 2\pi/\omega_s$ gives
 
 $$
-\frac{dp}{p}=\frac{1}{\beta^2}\frac{dE}{E}
+\begin{gathered}
+\ddot{\tau} + \Omega_s^2\tau = 0, \\
+\Omega_s^2 = -\frac{h\omega_s^2\eta\,qV_g\cos\varphi_s}{2\pi\beta_s^2E_s} .
+\end{gathered}
 $$
 
-we have the particle __drift__ described by
+The motion is stable when $\Omega_s^2 > 0$, that is $\eta\cos\varphi_s < 0$: $0 \le \varphi_s < \pi/2$ below transition ($\eta < 0$) and $\pi/2 < \varphi_s \le \pi$ above it. A particle of amplitude $\hat{\tau}$ follows the upright ellipse
 
 $$
-\frac{dT}{T} = \frac{\eta}{\beta^2}\frac{dE}{E}.
+\begin{gathered}
+\tau = \hat{\tau}\cos\Omega_st, \qquad w = \hat{w}\sin\Omega_st, \\
+\hat{w} = -\frac{\Omega_s\hat{\tau}}{\kappa} .
+\end{gathered}
 $$
 
-Our equations of motion can be succinctly written as
+## Hamiltonian
+
+The equations of motion follow from $\dot{\tau} = \partial H/\partial w$ and $\dot{w} = -\partial H/\partial\tau$ with
 
 $$
-\dot{\tau} = \frac{\eta}{\beta_s^2E_s}w \qquad \dot{w} = \frac{qV_g}{T_s}g(\phi).
+H(\tau, w) = \frac{1}{2}\kappa w^2 - \frac{q}{T_s}\int_0^\tau V(\tau')\,d\tau' ,
 $$
 
-where $g(\phi) = \sin\varphi-\sin\varphi_s$.
-
-## Synchrotron Frequency
-
-Defining the relative phase coordinate
+where $V(\tau) = V_g\,g(\phi)$ is the voltage relative to that seen by the synchronous particle. Any other voltage, such as the space-charge voltage, adds to $V$. In the phase coordinate,
 
 $$
-\phi = \varphi - \varphi_s=h\omega_s\tau
+H(\phi, w) = \frac{1}{2}\kappa w^2 - \frac{qV_g}{2\pi h}\,G(\phi) ,
 $$
 
-for small amplitude oscillations where $\phi\to0$ we can approximate this function by it's gradient
-
 $$
-g(\phi\to0) \approx g'(\phi)\phi = h\omega_s\tau\cos\varphi_s
-$$
-
-Taking the second derivative of $\tau$ and substituting in for $\dot{w}$ yields the following 
-
-$$
-\ddot{\tau}=\frac{h\omega_s^2\eta}{\beta_s^2E_s}\frac{qV_g}{2\pi}\cos\varphi_s\tau
+\begin{aligned}
+G(\phi) &= \int_0^\phi g\,d\phi' \\
+&= \cos\varphi_s - \cos(\varphi_s + \phi) \\
+&\quad - \phi\sin\varphi_s .
+\end{aligned}
 $$
 
-or
+## Synchrotron frequency spread
+
+$H$ is conserved. At a turning point $\hat{\phi}$ of the phase oscillation $w = 0$, so $H = -(qV_g/2\pi h)\,G(\hat{\phi})$ and
 
 $$
-\ddot{\tau}+\Omega_s^2\tau=0
+w^2 = \frac{qV_g}{\pi h\kappa}\left[G(\phi) - G(\hat{\phi})\right] .
 $$
 
-where the __synchronous synchrotron frequency__ is defined by
+With $\dot{\phi} = h\omega_s\kappa w$ and the expression for $\Omega_s^2$,
 
 $$
-\Omega_s^2=-\frac{h\omega_s^2\eta}{\beta_s^2E_s}\frac{qV_g}{2\pi}\cos\varphi_s.
+\begin{gathered}
+\dot{\phi}^2 = 2\Omega_s^2\left[W(\hat{\phi}) - W(\phi)\right], \\
+W(\phi) = \frac{G(\phi)}{\cos\varphi_s} .
+\end{gathered}
 $$
 
-Accordingly for small amplitude oscillations, a particle's whose maximum amplitude in phase-space is defined by $\hat{\tau}$ and $\hat{w}$ will follow elliptical trajectories given by
+The oscillation period is $\oint d\phi/|\dot{\phi}|$, so the synchrotron frequency normalized to its small-amplitude value is
 
 $$
-\tau=\hat{\tau}\cos\Omega_st \qquad w = \hat{w} \sin\Omega_st.
+\begin{aligned}
+\mu = \frac{\Omega}{\Omega_s} &= \frac{2\pi}{\Omega_s}\left[\oint\frac{d\phi}{|\dot{\phi}|}\right]^{-1} \\
+&= 2\pi\left[\oint\frac{d\phi}{\sqrt{2\,\Delta W}}\right]^{-1}, \\
+\Delta W &= W(\hat{\phi}) - W(\phi) .
+\end{aligned}
 $$
 
-## Hamiltonion
-
-The equations of motion that satisfy hamilton's equations
+In a stationary bucket, $\varphi_s = 0$, $W(\phi) = 1 - \cos\phi$ and the orbit is symmetric about $\phi = 0$. The substitution $\sin(\phi/2) = k\sin\theta$ reduces the integral to the complete elliptic integral of the first kind $K(k)$:
 
 $$
-\dot{\tau} = \frac{\partial H}{\partial w} \qquad \dot{w}=-\frac{\partial H}{\partial \tau}
+\mu = \frac{\pi}{2K(k)}, \qquad k = \sin\frac{\hat{\phi}}{2} ,
 $$
 
-can be derived from the following hamiltonion
-
 $$
-H=\frac{1}{2}\frac{\eta}{\beta_s^2E_s}w^2-\frac{q}{T_s}\int V(\tau)d\tau.
+\mu = 1 - \frac{\hat{\phi}^2}{16} + O(\hat{\phi}^4) .
 $$
 
-## Synchrotron Frequency Spread
+The frequency falls with amplitude and reaches zero at the separatrix, $\hat{\phi} = \pi$ (Fig. 1). The particles of a bunch therefore oscillate at a spread of frequencies set by their amplitude distribution. For $\varphi_s \ne 0$ the orbit is asymmetric and $\mu$ follows from numerical quadrature of the integral above.
 
-A Hamiltonion can be written as follows
+<figure>
+<img src="/assets/sylt/tune_spread.svg" alt="Normalized synchrotron frequency against phase amplitude in a stationary bucket, exact and quadratic approximation">
+<figcaption>
 
-$$
-H = \frac{1}{2}\frac{\eta}{\beta_s^2E_s} w^2-\frac{qV_g}{2\pi h}G(\phi)
-$$
+**Fig. 1.** Normalized synchrotron frequency $\mu = \Omega/\Omega_s$ against phase amplitude $\hat{\phi}$ in a stationary bucket ($\varphi_s = 0$): exact result $\pi/2K(k)$ and the quadratic approximation. From [sylt_figures.py](https://github.com/alaut/alexlaut.com/blob/master/scripts/sylt_figures.py).
 
-where
-
-$$
-G(\phi) = -(\cos(\phi + \varphi_s) + \phi\sin\varphi_s) + \cos\varphi_sd.
-$$
-
-Accordingly, a particle's energy trajectory $w(\phi)$ is a function of it's preserved hamiltonion value $H$
-
-$$
-w = \sqrt{H+\frac{qV_g}{2\pi h}G(\phi)}
-$$
-
-where $H$ is defined by the particles maximum oscillation amplitudes
-
-$$
-H = \frac{1}{2}\frac{\eta}{\beta_s^2E_s} \hat{w}^2 = -\frac{qV_g}{2\pi h}G(\hat{\phi}).
-$$
-
-Therefore
-
-$$
-w = \sqrt{\frac{qV_g}{2\pi h}(G(\phi)-G(\hat{\phi}))}.
-$$
-
-From our EOM $\dot{\tau} = \frac{\eta}{\beta_s^2E_s} w$ and that $\phi = h\omega_s\tau$ we can generate the following
-
-$$
-\dot{\phi} = h\omega_s\frac{\eta}{\beta_s^2E_s}\sqrt{\frac{qV_g}{2\pi h}(G(\phi)-G(\hat{\phi}))}
-$$
-
-Defining that $W(\phi) = G(\phi)/ \cos\varphi_s$, we can write the following
-
-$$
-\dot{\phi} = \Omega_s\sqrt{2(W(\phi)-W(\hat{\phi}))}
-$$
-
-The __normalized synchrotron tune__ $\mu$ can be derived
-
-$$
-\mu = \frac{2\pi}{\Omega_s}/\oint \frac{d\phi}{\dot{\phi}}=2\pi/\oint \frac{d\phi}{\sqrt{2(W(\phi)-W(\hat{\phi}))}}
-$$
-
-For the __non-accelerating condition__ where $\varphi_s=0$ and  $W(\phi)=G(\phi) = 1-\cos\phi$, the normalized tune is given analytically by
-
-$$
-\mu = 2\pi/\oint\frac{d\phi}{\sqrt{2(\cos\hat{\phi}-\cos\phi)}}=\frac{\pi}{2K(\hat{\phi}/2)} \approx 1-\frac{\hat{\phi}^2}{16}+\mathcal{O}(\hat{\phi}^4)
-$$
-
-Accordingly, we see a parabolic relationship with the synchrotron frequency of particles with non-ideal oscillation amplitudes. We call this __Synchrotron Frequency Spread__.
-
-![normalized Synchrotron Frequency Spread](/assets/sylt/tune_spread.svg)
+</figcaption>
+</figure>
