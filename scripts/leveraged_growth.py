@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from figstyle import ASSETS, BLUE, COPPER, INK2, save, use
+from figstyle import ASSETS, INK2, PURPLE, TEAL, save, use
 
 s = 1.0 / 100  # effective financing spread over T-bills
 f = 0.9 / 100  # expense ratio
@@ -84,8 +84,8 @@ def test_growth():
 
     fig, ax = plt.subplots()
     ax.axhline(0, color=INK2, lw=0.8)
-    ax.plot(L, 100 * closed, color=COPPER, label="closed form")
-    ax.plot(L[::10], 100 * daily[::10], "o", color=BLUE, mfc="white", mew=1.4, label="daily compounding", clip_on=False)
+    ax.plot(L, 100 * closed, color=TEAL, label="closed form")
+    ax.plot(L[::10], 100 * daily[::10], "o", color=PURPLE, mfc="white", mew=1.4, label="daily compounding", clip_on=False)
     ax.set_ylim(top=100 * closed.max() + 2)
     for x in (1, 3):
         ax.axvline(x, color=INK2, lw=0.8, ls=":")
@@ -94,7 +94,7 @@ def test_growth():
     g1, sigma2 = 252 * np.log1p(R).mean(), 252 * (R**2).mean()
     best = (g1 + sigma2 / 2 - 252 * r.mean() - s) / sigma2  # Kelly fraction
     peak = 100 * growth(best, R, r)
-    ax.plot(best, peak, "D", color=COPPER, ms=5)
+    ax.plot(best, peak, "D", color=TEAL, ms=5)
     ax.annotate(f"$L^* = {best:.1f}$", (best, peak), xytext=(0, 9), textcoords="offset points",
                 ha="center", va="bottom", fontsize=10)
     ax.set_xlim(0, 5)

@@ -13,11 +13,11 @@
   let t = N - 1, C = 1000, log = false, on = false, last = 0, hover = null, col;
   const at = (f, t) => { const i = Math.floor(t); return i >= N - 1 ? f[N - 1] : f[i] + (f[i + 1] - f[i]) * (t - i); };
   const short = v => "$" + (v >= 1e6 ? +(v / 1e6).toFixed(1) + "M" : v >= 1e3 ? +(v / 1e3).toFixed(1) + "K" : +v.toFixed(1));
-  const css = () => { const s = document.createElement("i"); box.append(s); col = {}; for (const k of ["ink", "mut", "line", "cu", "blue", "bg"]) { s.style.color = `var(--${k})`; col[k] = getComputedStyle(s).color; } s.remove(); };
+  const css = () => { const s = document.createElement("i"); box.append(s); col = {}; for (const k of ["ink", "mut", "line", "cu", "alt", "bg"]) { s.style.color = `var(--${k})`; col[k] = getComputedStyle(s).color; } s.remove(); };
   const draw = () => {
     const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1, n = Math.floor(t);
     cv.width = w * d; cv.height = h * d; x.scale(d, d); x.font = "14px Archivo, system-ui"; x.textBaseline = "middle";
-    const L = 50, R = w - 66, T = 10, B = h - 26, xm = Math.max(t, 11), c = [col.mut, col.blue, col.cu];
+    const L = 50, R = w - 66, T = 10, B = h - 26, xm = Math.max(t, 11), c = [col.mut, col.alt, col.cu];
     const mx = 1.08 * C * Math.max(1.4, ...F.map(f => Math.max(at(f, t), ...f.slice(0, n + 1)))), lo = Math.log(.8 * C);
     const X = i => L + (R - L) * i / xm, Y = v => log ? B - (B - T) * (Math.log(v) - lo) / (Math.log(mx) - lo) : B - (B - T) * v / mx;
     x.fillStyle = col.bg; x.globalAlpha = .6; x.fillRect(L, T, X(Math.min(t, start)) - L, B - T); x.globalAlpha = 1;

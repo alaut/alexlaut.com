@@ -27,14 +27,14 @@ const { title, description } = Astro.props;
 
 <style is:global>
   :root {
-    --bg: #f4f2ee;
-    --surface: #fdfcfa;
-    --ink: #1d1915;
-    --ink-2: #5d574f;
-    --line: #e3ded6;
-    --copper: #b4622d;
-    --copper-deep: #8a4a20;
-    --frame: #d8d2c8;
+    --bg: #f3f6f6;
+    --surface: #fcfdfd;
+    --ink: #131a1b;
+    --ink-2: #4a585a;
+    --line: #dbe2e2;
+    --accent: #0b6c77;
+    --accent-deep: #07525a;
+    --frame: #c9d3d4;
 
     --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
     --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -43,25 +43,25 @@ const { title, description } = Astro.props;
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-      --bg: #171310;
-      --surface: #211c17;
-      --ink: #ece6dd;
-      --ink-2: #a89e92;
-      --line: #352e26;
-      --copper: #d98a4f;
-      --copper-deep: #e8a468;
-      --frame: #3d352b;
+      --bg: #0c1213;
+      --surface: #131b1c;
+      --ink: #e0e8e8;
+      --ink-2: #95a5a6;
+      --line: #223031;
+      --accent: #4fc1ca;
+      --accent-deep: #8ad8de;
+      --frame: #2b3a3b;
     }
   }
   :root[data-theme='dark'] {
-    --bg: #171310;
-    --surface: #211c17;
-    --ink: #ece6dd;
-    --ink-2: #a89e92;
-    --line: #352e26;
-    --copper: #d98a4f;
-    --copper-deep: #e8a468;
-    --frame: #3d352b;
+    --bg: #0c1213;
+    --surface: #131b1c;
+    --ink: #e0e8e8;
+    --ink-2: #95a5a6;
+    --line: #223031;
+    --accent: #4fc1ca;
+    --accent-deep: #8ad8de;
+    --frame: #2b3a3b;
   }
 
   * { box-sizing: border-box; }
@@ -83,10 +83,10 @@ const { title, description } = Astro.props;
 
   img { max-width: 100%; display: block; }
 
-  a { color: var(--copper-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--copper); }
+  a { color: var(--accent-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
   a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--copper);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -110,6 +110,6 @@ const { title, description } = Astro.props;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--copper);
+    color: var(--accent);
   }
 </style>

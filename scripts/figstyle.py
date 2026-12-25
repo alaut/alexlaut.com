@@ -6,7 +6,7 @@ scales it to the column, which is 46 rem wide on desktop and the screen width
 on phones. Captions live in the Markdown, so figures carry no titles.
 
 Usage:
-    from figstyle import use, save, COPPER, BLUE
+    from figstyle import use, save, TEAL, PURPLE
     use()
     fig, ax = plt.subplots()
     ...
@@ -20,21 +20,21 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from scipy.constants import inch
 
-# site palette (src/layouts/Base.astro)
-INK = "#1d1915"
-INK2 = "#5d574f"
-LINE = "#e3ded6"
-FRAME = "#d8d2c8"
-COPPER = "#b4622d"
-BLUE = "#1d5b8f"
-OLIVE = "#6b7d2f"
-PAPER = "#f7f5f2"
-CYCLE = [COPPER, BLUE, INK2, OLIVE]
+# site palette (src/layouts/Base.astro); data colors pass the dataviz CVD checks on white
+INK = "#131a1b"
+INK2 = "#4a585a"
+LINE = "#dbe2e2"
+FRAME = "#c9d3d4"
+TEAL = "#008c99"
+PURPLE = "#6a3fb5"
+CRIMSON = "#c2304f"
+PAPER = "#f2f5f5"
+CYCLE = [TEAL, PURPLE, INK2, CRIMSON]
 
-# diverging map for signed quantities: blue < 0 < copper
-DIVERGING = LinearSegmentedColormap.from_list("blue_copper", [BLUE, PAPER, COPPER])
+# diverging map for signed quantities: purple < 0 < teal
+DIVERGING = LinearSegmentedColormap.from_list("purple_teal", [PURPLE, PAPER, TEAL])
 # sequential map for magnitudes
-SEQUENTIAL = LinearSegmentedColormap.from_list("paper_copper", [PAPER, COPPER, "#5e2f12"])
+SEQUENTIAL = LinearSegmentedColormap.from_list("paper_teal", [PAPER, TEAL, "#04434a"])
 
 ASSETS = Path(__file__).resolve().parents[1] / "public" / "assets"
 
@@ -95,7 +95,7 @@ def use():
             "patch.linewidth": 1.0,
             "legend.frameon": False,
             "legend.fontsize": 10,
-            "image.cmap": "blue_copper",
+            "image.cmap": "purple_teal",
         }
     )
     mpl.colormaps.register(DIVERGING, force=True)

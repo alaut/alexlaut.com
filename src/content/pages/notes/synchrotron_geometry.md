@@ -43,7 +43,7 @@ The bends occupy the fraction $\rho/R$ of the circumference. The shape depends o
 <img src="/assets/geom_ring.svg" alt="Rounded pentagon orbit with shaded bends, its circumscribed pentagon, the mean-radius circle, and one sector divided into drift angle gamma and bend angle beta">
 <figcaption>
 
-**Fig. 1.** Reference orbit (copper) for $n = 5$ and $\rho/R = 0.5$, computed from (10) and (12). Shaded arcs mark the bending magnets. Dashed: circumscribed regular pentagon. Dotted: circle of mean radius $R$. One sector of angle $\alpha$ is divided into the drift angle $\gamma$ and the bend angle $\beta$.
+**Fig. 1.** Reference orbit (teal) for $n = 5$ and $\rho/R = 0.5$, computed from (10) and (12). Shaded arcs mark the bending magnets. Dashed: circumscribed regular pentagon. Dotted: circle of mean radius $R$. One sector of angle $\alpha$ is divided into the drift angle $\gamma$ and the bend angle $\beta$.
 
 </figcaption>
 </figure>
@@ -62,7 +62,7 @@ The chord $s = TT'$ yields (4) as well: the law of cosines in triangle $QTT'$ gi
 <img src="/assets/geom_corner.svg" alt="Corner construction: drift from M to T, bend arc from T to T-prime about centre Q, right kite Q T V T-prime, and spokes h, g and k from the ring centre O">
 <figcaption>
 
-**Fig. 2.** Corner construction for the ring of Fig. 1. Copper: drift $MT$ and bend $TT'$. Blue: the right kite $QTVT'$ with sides $\rho$ and $b$, and the spokes from $O$ to the drift midpoint $M$ (length $h$), the drift end $T$ (length $g$), and the bend centre $Q$ (length $k$). $Q$ lies on the bisector $OV$.
+**Fig. 2.** Corner construction for the ring of Fig. 1. Teal: drift $MT$ and bend $TT'$. Purple: the right kite $QTVT'$ with sides $\rho$ and $b$, and the spokes from $O$ to the drift midpoint $M$ (length $h$), the drift end $T$ (length $g$), and the bend centre $Q$ (length $k$). $Q$ lies on the bisector $OV$.
 
 </figcaption>
 </figure>

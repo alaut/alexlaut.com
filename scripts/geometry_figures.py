@@ -15,7 +15,7 @@ import numpy as np
 from scipy.constants import inch
 from scipy.special import gammaln
 
-from figstyle import BLUE, COPPER, INK, INK2, OLIVE, SEQUENTIAL, figsize, save, schematic, use
+from figstyle import CRIMSON, INK, INK2, PURPLE, SEQUENTIAL, TEAL, figsize, save, schematic, use
 
 FS = 13  # label size, pt
 THIN = 0.8  # construction line width, pt
@@ -62,7 +62,7 @@ def label(ax, xy, s, dx=0.0, dy=0.0, color=INK, size=FS, **kw):
     ax.text(xy[0] + dx, xy[1] + dy, s, color=color, fontsize=size, **kw)
 
 
-def seg(ax, A, B, color=BLUE, lw=THIN, ls="-", z=2):
+def seg(ax, A, B, color=PURPLE, lw=THIN, ls="-", z=2):
     ax.plot([A[0], B[0]], [A[1], B[1]], color=color, lw=lw, ls=ls, zorder=z, solid_capstyle="butt")
 
 
@@ -117,15 +117,15 @@ def fig_ring():
     fig, ax = schematic(4.3 * inch, 1.0)
 
     phi = np.linspace(0, 2 * np.pi, 3001)
-    ax.plot(*polar(radius(phi, p), phi + rot), color=COPPER, lw=ORBIT, zorder=4)
+    ax.plot(*polar(radius(phi, p), phi + rot), color=TEAL, lw=ORBIT, zorder=4)
     for j in range(N):  # bending magnets: shaded band under the arcs
         t = np.linspace(gam, a, 60) + j * a
-        ax.plot(*polar(radius(t, p), t + rot), color=COPPER, lw=9, alpha=0.18, zorder=3,
+        ax.plot(*polar(radius(t, p), t + rot), color=TEAL, lw=9, alpha=0.18, zorder=3,
                 solid_capstyle="butt")
 
     rv = h / np.cos(a / 2)  # circumradius of the sharp n-gon
     tv = (a + gam) / 2 + np.arange(N + 1) * a + rot
-    ax.plot(*polar(rv, tv), color=BLUE, lw=THIN, ls=(0, (4, 3)), zorder=2)
+    ax.plot(*polar(rv, tv), color=PURPLE, lw=THIN, ls=(0, (4, 3)), zorder=2)
     t = np.linspace(0, 2 * np.pi, 400)
     ax.plot(*polar(1.0, t), color=INK2, lw=THIN, ls=(0, (1, 2.5)), zorder=1)
 
@@ -150,12 +150,12 @@ def fig_ring():
     cq = (a + gam) / 2 + j * a + rot
     Q = polar(k, cq)
     P = Q + rho * np.array([np.cos(cq + 0.5 * beta), np.sin(cq + 0.5 * beta)])
-    dot(ax, Q, color=BLUE, ms=2.6)
+    dot(ax, Q, color=PURPLE, ms=2.6)
     seg(ax, Q, P, lw=0.9)
     dim(ax, Q, P, r"$\rho$", 0.06)
     V = polar(rv, cq)
     T = polar(p["g"], cq - beta / 2)
-    seg(ax, T, V, color=BLUE, lw=1.4)
+    seg(ax, T, V, color=PURPLE, lw=1.4)
     dim(ax, T, V, "$b$", -0.065)
 
     # mean radius
@@ -184,11 +184,11 @@ def fig_corner():
     fig, ax = schematic(4.5 * inch, 0.8)
 
     # beam path: drift M->T, bend T->T', start of the next drift
-    seg(ax, M, T, color=COPPER, lw=ORBIT, z=4)
+    seg(ax, M, T, color=TEAL, lw=ORBIT, z=4)
     t = np.linspace(0, a, 120)
-    ax.plot(Q[0] + rho * np.cos(t), Q[1] + rho * np.sin(t), color=COPPER, lw=ORBIT, zorder=4)
+    ax.plot(Q[0] + rho * np.cos(t), Q[1] + rho * np.sin(t), color=TEAL, lw=ORBIT, zorder=4)
     u = (T2 - V) / np.hypot(*(T2 - V))
-    seg(ax, T2, T2 + 0.2 * u, color=COPPER, lw=ORBIT, z=4)
+    seg(ax, T2, T2 + 0.2 * u, color=TEAL, lw=ORBIT, z=4)
 
     # construction
     for A, B in ((O, M), (O, T), (O, V), (T, V), (T2, V), (Q, T), (Q, T2)):
@@ -237,7 +237,7 @@ def fig_polar():
     fig, ax = schematic(4.4 * inch, 0.95)
 
     psi = np.linspace(-0.1, a + 0.1, 800)
-    ax.plot(*polar(radius(psi, p), psi), color=COPPER, lw=ORBIT, zorder=4)
+    ax.plot(*polar(radius(psi, p), psi), color=TEAL, lw=ORBIT, zorder=4)
 
     # sector boundaries
     for s, lab in ((0, r"$\psi=0$"), (gam, r"$\psi=\gamma$"), (a, r"$\psi=\alpha$")):
@@ -251,9 +251,9 @@ def fig_polar():
     right(ax, M, -M, polar(1, gam) - M, s=0.03)
     th = 0.6 * gam / 2
     P1 = polar(h / np.cos(th), gam / 2 + th)
-    seg(ax, O, P1, color=BLUE, lw=1.0)
-    dot(ax, P1, color=BLUE, ms=3.4)
-    dim(ax, O, P1, "$r$", 0.035, frac=0.8, color=BLUE)
+    seg(ax, O, P1, color=PURPLE, lw=1.0)
+    dot(ax, P1, color=PURPLE, ms=3.4)
+    dim(ax, O, P1, "$r$", 0.035, frac=0.8, color=PURPLE)
     dim(ax, O, M, "$h$", -0.04, frac=0.62)
     angle(ax, O, 0.5, gam / 2, gam / 2 + th, r"$\theta$", lr=0.58)
 
@@ -264,12 +264,12 @@ def fig_polar():
     chi = 0.55 * beta / 2
     rb = radius(np.array([cq + chi]), p)[0]
     P2 = polar(rb, cq + chi)
-    seg(ax, O, P2, color=BLUE, lw=1.0)
-    seg(ax, Q, P2, color=BLUE, lw=1.0)
-    dot(ax, P2, color=BLUE, ms=3.4)
+    seg(ax, O, P2, color=PURPLE, lw=1.0)
+    seg(ax, Q, P2, color=PURPLE, lw=1.0)
+    dot(ax, P2, color=PURPLE, ms=3.4)
     dot(ax, Q, ms=2.8)
-    dim(ax, O, P2, "$r$", 0.035, frac=0.8, color=BLUE)
-    dim(ax, Q, P2, r"$\rho$", -0.04, color=BLUE)
+    dim(ax, O, P2, "$r$", 0.035, frac=0.8, color=PURPLE)
+    dim(ax, Q, P2, r"$\rho$", -0.04, color=PURPLE)
     dim(ax, O, Q, "$k$", -0.04, frac=0.6)
     angle(ax, O, 0.36, cq, cq + chi, r"$\chi$", lr=0.44)
 
@@ -288,7 +288,7 @@ def fig_family():
     fig, ax = schematic(4.0 * inch, 1.0)
     phi = np.linspace(0, 2 * np.pi, 3001)
     fr = (0.0, 0.25, 0.5, 0.75, 1.0)
-    cols = [SEQUENTIAL(x) for x in (0.95, 0.75, 0.55, 0.38)] + [BLUE]
+    cols = [SEQUENTIAL(x) for x in (0.95, 0.75, 0.55, 0.38)] + [PURPLE]
     for f, c in zip(fr, cols):
         p = ring(5, 1.0, f)
         rot = -np.pi / 2 - p["gam"] / 2 if f < 1 else 0
@@ -346,7 +346,7 @@ def fig_superellipse():
     curve_axes(ax, a, b)
     ns = (2 / 3, 1, 2, 4, 16)
     labs = ("$n=2/3$", "$n=1$", "$n=2$", "$n=4$", "$n=16$")
-    cols = [BLUE, OLIVE, INK2, SEQUENTIAL(0.6), SEQUENTIAL(0.95)]
+    cols = [PURPLE, CRIMSON, INK2, SEQUENTIAL(0.6), SEQUENTIAL(0.95)]
     for n, lab, c in zip(ns, labs, cols):
         cs, sn = np.cos(th), np.sin(th)
         x = a * np.abs(cs) ** (2 / n) * np.sign(cs)
@@ -377,7 +377,7 @@ def binomial(x, m, sigma=1.0):
 def fig_binomial():
     fig, (a1, a2) = plt.subplots(2, 1, figsize=figsize(4.4 * inch, 4.6 * inch), sharex=True)
     ms = (0, 1, 2, 5)
-    cols = [BLUE, OLIVE, SEQUENTIAL(0.6), SEQUENTIAL(0.95)]
+    cols = [PURPLE, CRIMSON, SEQUENTIAL(0.6), SEQUENTIAL(0.95)]
     for m, c in zip(ms, cols):
         _, _, L = binomial(0.0, m)
         x = np.linspace(-L / 2, L / 2, 1201)[1:-1]

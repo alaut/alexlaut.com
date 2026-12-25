@@ -14,7 +14,7 @@ import numpy as np
 from scipy.constants import degree, inch
 from scipy.optimize import brentq
 
-from figstyle import BLUE, COPPER, INK, INK2, SEQUENTIAL, WIDTH, figsize, save, schematic, use
+from figstyle import INK, INK2, PURPLE, SEQUENTIAL, TEAL, WIDTH, figsize, save, schematic, use
 
 FS = 13  # schematic label size, pt
 THIN = 0.8  # construction line width, pt
@@ -75,9 +75,9 @@ def sc_voltage():
     dpara = np.where(inside, -3 / (2 * half**3) * x, 0)
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=figsize(WIDTH, 4.0 * inch), sharex=True, height_ratios=(1, 1.5))
-    a1.fill_between(x, gauss, color=COPPER, alpha=0.12, lw=0)
-    a1.plot(x, gauss, color=COPPER, label="Gaussian")
-    a1.plot(x, para, color=BLUE, label="parabolic")
+    a1.fill_between(x, gauss, color=TEAL, alpha=0.12, lw=0)
+    a1.plot(x, gauss, color=TEAL, label="Gaussian")
+    a1.plot(x, para, color=PURPLE, label="parabolic")
     a1.set_ylabel(r"$\sigma_\tau\,\rho$")
     a1.set_ylim(0, 0.46)
     a1.set_yticks([0, 0.2, 0.4])
@@ -86,10 +86,10 @@ def sc_voltage():
     xl = np.linspace(-2.45, 2.45, 2)
     xg = np.linspace(-1.2, 1.2, 2)
     a2.axhline(0, color=INK2, lw=0.6)
-    a2.plot(xg, -xg / np.sqrt(2 * np.pi), color=COPPER, lw=1.0, ls=(0, (4, 3)))
-    a2.plot(xl, -3 / (2 * half**3) * xl, color=BLUE, lw=1.0, ls=(0, (4, 3)))
-    a2.plot(x, dgauss, color=COPPER)
-    a2.plot(x, dpara, color=BLUE)
+    a2.plot(xg, -xg / np.sqrt(2 * np.pi), color=TEAL, lw=1.0, ls=(0, (4, 3)))
+    a2.plot(xl, -3 / (2 * half**3) * xl, color=PURPLE, lw=1.0, ls=(0, (4, 3)))
+    a2.plot(x, dgauss, color=TEAL)
+    a2.plot(x, dpara, color=PURPLE)
     a2.set_ylabel(r"$\sigma_\tau^2\,\rho'$")
     a2.set_xlabel(r"$\tau\,/\,\sigma_\tau$")
     a2.set_xlim(-4, 4)
@@ -140,8 +140,8 @@ def twiss_ellipse():
     ax.text(U, -0.13, r"$u$", fontsize=FS, color=INK, ha="right", va="top")
     ax.text(0.08, V, r"$u'$", fontsize=FS, color=INK, ha="left", va="top")
 
-    ax.plot(*ellipse(eps2, beta, alpha), color=BLUE, lw=1.4, ls=(0, (5, 3)))
-    ax.plot(*ellipse(eps, beta, alpha), color=COPPER, lw=2.0)
+    ax.plot(*ellipse(eps2, beta, alpha), color=PURPLE, lw=1.4, ls=(0, (5, 3)))
+    ax.plot(*ellipse(eps, beta, alpha), color=TEAL, lw=2.0)
 
     # semi-axes and tilt
     ea = np.array([np.cos(psi), np.sin(psi)])
@@ -168,13 +168,13 @@ def twiss_ellipse():
     p0 = np.array([u0, up0])
     p1 = p0 + [du, 0]
     ax.annotate("", p1, p0, arrowprops=dict(arrowstyle="-|>", lw=1.0, color=INK, mutation_scale=9, shrinkA=3, shrinkB=3))
-    ax.plot(*p0, "o", ms=5, color=COPPER, mec="white", mew=0.8, zorder=5)
-    ax.plot(*p1, "o", ms=5, color=BLUE, mec="white", mew=0.8, zorder=5)
+    ax.plot(*p0, "o", ms=5, color=TEAL, mec="white", mew=0.8, zorder=5)
+    ax.plot(*p1, "o", ms=5, color=PURPLE, mec="white", mew=0.8, zorder=5)
     ax.text(*(0.5 * (p0 + p1) + [0, 0.1]), r"$\Delta u$", fontsize=FS, color=INK, ha="center", va="bottom")
 
     # ellipse labels
-    ax.text(-1.0, -1.08, r"$\epsilon$", fontsize=FS + 1, color=COPPER, ha="center", va="center")
-    ax.text(1.25, -0.8, r"$\tilde{\epsilon}$", fontsize=FS + 1, color=BLUE, ha="center", va="center")
+    ax.text(-1.0, -1.08, r"$\epsilon$", fontsize=FS + 1, color=TEAL, ha="center", va="center")
+    ax.text(1.25, -0.8, r"$\tilde{\epsilon}$", fontsize=FS + 1, color=PURPLE, ha="center", va="center")
 
     ax.set_xlim(-U, U)
     ax.set_ylim(-V, V)

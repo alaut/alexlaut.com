@@ -77,7 +77,7 @@ def figure(L, points, r):
 
     fig, ax = plt.subplots()
     norm = TwoSlopeNorm(vmin=-30, vcenter=0, vmax=30)
-    fill = ax.contourf(X, Y, np.clip(D, -30, 30), levels=np.arange(-30, 31, 2.5), cmap="blue_copper", norm=norm)
+    fill = ax.contourf(X, Y, np.clip(D, -30, 30), levels=np.arange(-30, 31, 2.5), cmap="purple_teal", norm=norm)
     fill.set_rasterized(True)
     cb = fig.colorbar(fill, ax=ax, ticks=range(-30, 31, 10), fraction=0.04, pad=0.02, aspect=30)
     cb.set_label(f"$g_{L} - g_1$ (%/yr)")

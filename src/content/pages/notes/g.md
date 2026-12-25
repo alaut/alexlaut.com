@@ -25,7 +25,7 @@ Fig. 1 shows the geometry and the integration surfaces used below.
 <img src="/assets/g_geometry.svg" alt="Half-plane section of a round beam in a conducting pipe, with a cylindrical Gaussian surface of radius r and a rectangular loop extending from radius r to the pipe wall">
 <figcaption>
 
-**Fig. 1.** Half-plane section ($r \ge 0$) of the axisymmetric geometry. The beam (copper, radius $a$; shading proportional to $\lambda_z(z)$) moves in $+z$ inside a perfectly conducting pipe of radius $b$. The dashed cylinder $S$ of radius $r$ gives $E_r$ by Gauss's law. The loop $C$, traversed in the direction of the arrows, gives $E_z$ by Faraday's law; its normal and $B_\theta$ point out of the page.
+**Fig. 1.** Half-plane section ($r \ge 0$) of the axisymmetric geometry. The beam (teal, radius $a$; shading proportional to $\lambda_z(z)$) moves in $+z$ inside a perfectly conducting pipe of radius $b$. The dashed cylinder $S$ of radius $r$ gives $E_r$ by Gauss's law. The loop $C$, traversed in the direction of the arrows, gives $E_z$ by Faraday's law; its normal and $B_\theta$ point out of the page.
 
 </figcaption>
 </figure>
