@@ -51,7 +51,7 @@ bunch = Bunch(
 Space charge requires the bunch intensity `N` and rms transverse emittance `sig_eps`, and the beam-pipe aperture radii `b`, average beta function `beta` and average dispersion function `D` of the ring, for the horizontal and vertical planes. The ring values below are the defaults. `Ring` converts them to arrays when it is constructed, so a change after construction requires a second call to `__post_init__`.
 
 ```python
-bunch.N = 200e12            # number of particles
+bunch.N = 200e10            # number of particles
 bunch.sig_eps = 3e-6        # rms transverse emittance (m)
 
 ring.b = (73e-3, 35e-3)     # beam pipe aperture radius (m)
