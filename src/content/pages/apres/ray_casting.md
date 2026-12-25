@@ -1,14 +1,14 @@
 ---
-title: 'Möller–Trumbore Intersection Algorithm'
+title: 'Signed-Volume Segment–Triangle Intersection'
 kind: 'sub'
 date: 2021-04-23
 parent: 'apres'
 order: 1
 description: 'Segment-triangle intersection test by signed tetrahedron volumes, as used by apres to cast rays onto vacuum-chamber meshes.'
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-[apres](/apres) finds where rays cast from the reference orbit meet the triangular faces of a vacuum-chamber mesh. This page gives the intersection test of Möller and Trumbore [1], written in terms of signed tetrahedron volumes: the definition of rays and faces, the intersection condition, and the intersection point. The function `intersect_line_triangle` in `apres.algorithms` evaluates it for arrays of rays and faces.
+[apres](/apres) finds where rays cast from the reference orbit meet the triangular faces of a vacuum-chamber mesh. This page gives the intersection test of Segura and Feito [1], which decides intersection from the signs of tetrahedron volumes: the definition of rays and faces, the intersection condition, and the intersection point. The function `intersect_line_triangle` in `apres.algorithms` evaluates it for arrays of rays and faces.
 
 ## Rays and faces
 
@@ -78,7 +78,7 @@ s_1 \neq s_2, \quad s_3 = s_4 = s_5 .
 \tag{5}
 $$
 
-The first condition places $q_1$ and $q_2$ on opposite sides of the plane of the face. The second requires the line through $q_1$ and $q_2$ to pass all three edges of the face with the same orientation, that is, through its interior. Condition (5) is the test of [1] in another form: by Cramer's rule, the parameter $t$ along the segment and the barycentric coordinates $u$, $v$ of the crossing point are ratios of the same scalar triple products, and $0 \le t \le 1$, $u \ge 0$, $v \ge 0$, $u + v \le 1$ reduce to (5).
+The first condition places $q_1$ and $q_2$ on opposite sides of the plane of the face. The second requires the line through $q_1$ and $q_2$ to pass all three edges of the face with the same orientation, that is, through its interior. Condition (5) is the test of [1]. It is equivalent to the test of Möller and Trumbore [2], which solves for the barycentric coordinates of the crossing point: by Cramer's rule, the parameter $t$ along the segment and the barycentric coordinates $u$, $v$ of the crossing point are ratios of the same scalar triple products, and $0 \le t \le 1$, $u \ge 0$, $v \ge 0$, $u + v \le 1$ reduce to (5).
 
 ## Intersection point
 
@@ -125,4 +125,5 @@ Fig. 2 shows rays cast from the center of a spherical shell, and Fig. 3 rays cas
 
 ## References
 
-1. T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection," *J. Graph. Tools*, vol. 2, no. 1, pp. 21–28, 1997, doi: [10.1080/10867651.1997.10487468](https://doi.org/10.1080/10867651.1997.10487468).
+1. R. J. Segura and F. R. Feito, "Algorithms to test ray-triangle intersection. Comparative study," *J. WSCG*, vol. 9, no. 1–3, 2001. [Online]. Available: [otik.uk.zcu.cz/handle/11025/15747](https://otik.uk.zcu.cz/handle/11025/15747)
+2. T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection," *J. Graph. Tools*, vol. 2, no. 1, pp. 21–28, 1997, doi: [10.1080/10867651.1997.10487468](https://doi.org/10.1080/10867651.1997.10487468).

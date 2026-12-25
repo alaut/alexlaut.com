@@ -3,10 +3,10 @@ title: 'apres'
 kind: 'project'
 description: 'Reconstructs the mechanical aperture of an accelerator from CAD meshes of its vacuum chamber by ray casting.'
 repo: 'https://github.com/alaut/apres'
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-apres (**AP**erture **RE**construction **S**uite) is a Python package that reconstructs the mechanical aperture of a ring or linac from the CAD model of its beamline. It reads triangulated surface meshes (STL), maps them to coordinates along a curved reference orbit, casts rays outward from the orbit, and keeps the first face that each ray hits, found with the [Möller–Trumbore intersection algorithm](/apres/ray_casting). The output is the aperture boundary against path length, saved as a NumPy array next to each mesh file. When hardware is added or replaced in the CAD model, a new run updates the aperture. Source: [github.com/alaut/apres](https://github.com/alaut/apres).
+apres (**AP**erture **RE**construction **S**uite) is a Python package that reconstructs the mechanical aperture of a ring or linac from the CAD model of its beamline. It reads triangulated surface meshes (STL), maps them to coordinates along a curved reference orbit, casts rays outward from the orbit, and keeps the first face that each ray hits, found with the [signed-volume intersection test](/apres/ray_casting) of Segura and Feito. The output is the aperture boundary against path length, saved as a NumPy array next to each mesh file. When hardware is added or replaced in the CAD model, a new run updates the aperture. Source: [github.com/alaut/apres](https://github.com/alaut/apres).
 
 ## Usage
 
