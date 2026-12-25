@@ -9,10 +9,11 @@ against direct quadrature of the orbit integral.
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.constants import inch
 from scipy.integrate import quad
 from scipy.special import ellipk
 
-from figstyle import COPPER, INK2, save, use
+from figstyle import COPPER, INK2, WIDTH, figsize, save, use
 
 
 def mu_exact(phi_hat):
@@ -31,7 +32,7 @@ def main():
         assert abs(mu_exact(p) - mu_quad(p)) < 1e-8, p
     use()
     p = np.concatenate([np.linspace(0, 0.99 * np.pi, 500), np.pi * (1 - np.logspace(-2, -12, 200))])  # mu -> 0 only logarithmically
-    fig, ax = plt.subplots(figsize=(5.0, 3.0))
+    fig, ax = plt.subplots(figsize=figsize(WIDTH, 3.0 * inch))
     ax.plot(p, mu_exact(p), color=COPPER, label=r"$\pi/2K(k)$, $k = \sin(\hat\phi/2)$")
     ax.plot(p, 1 - p**2 / 16, color=INK2, ls=(0, (4, 3)), lw=1.4, label=r"$1 - \hat\phi^2/16$")
     ax.set_xlim(0, np.pi)

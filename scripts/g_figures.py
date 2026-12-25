@@ -13,30 +13,31 @@ Geometry factor (SI), E_z = -g(r) / (2 pi eps0 gamma_s^2) dlambda_z/dz:
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, Rectangle
+from scipy.constants import milli
 from scipy.special import exp1
 
-from figstyle import BLUE, COPPER, INK, INK2, OLIVE, WIDTH, save, schematic, use
+from figstyle import BLUE, COPPER, INK, INK2, OLIVE, WIDTH, figsize, save, schematic, use
 
-# Fig. 2 parameters: pipe radius and rms beam size per plane (mm)
-B = 50.5
-SIGMA = 5.85
+# Fig. 2 parameters: pipe radius and rms beam size per plane
+B = 50.5 * milli
+SIGMA = 5.85 * milli
 A_UNI = 2 * SIGMA  # uniform beam of equal rms size
 A_PAR = np.sqrt(6) * SIGMA  # parabolic beam of equal rms size
 
 
 def g_uniform(r, a, b):
     r = np.asarray(r, float)
-    return np.where(r < a, 0.5 - 0.5 * (r / a) ** 2 + np.log(b / a), np.log(b / np.maximum(r, 1e-12)))
+    return np.where(r < a, 0.5 - 0.5 * (r / a) ** 2 + np.log(b / a), np.log(b / np.maximum(r, a)))
 
 
 def g_parabolic(r, a, b):
     r = np.asarray(r, float)
     x = r / a
-    return np.where(r < a, np.log(b / a) + 0.75 - x**2 + 0.25 * x**4, np.log(b / np.maximum(r, 1e-12)))
+    return np.where(r < a, np.log(b / a) + 0.75 - x**2 + 0.25 * x**4, np.log(b / np.maximum(r, a)))
 
 
 def g_gaussian(r, s, b):
-    r = np.maximum(np.asarray(r, float), 1e-9)
+    r = np.maximum(np.asarray(r, float), 1e-9 * s)
     return np.log(b / r) - 0.5 * (exp1(r**2 / (2 * s**2)) - exp1(b**2 / (2 * s**2)))
 
 
@@ -134,13 +135,14 @@ def profiles():
     }
     colors = {"uniform": COPPER, "parabolic": BLUE, "Gaussian": OLIVE}
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(WIDTH, 0.9 * WIDTH), sharex=True, height_ratios=[1, 1.45])
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=figsize(WIDTH, 0.9 * WIDTH), sharex=True, height_ratios=[1, 1.45])
     for k in rho:
-        ax1.plot(r, 2 * np.pi * sig2 * rho[k], color=colors[k], label=k)
-        ax2.plot(r, g[k], color=colors[k], label=k)
-    rr = np.linspace(6, B, 400)
-    ax2.plot(rr, np.log(B / rr), color=INK2, lw=1.1, ls=(0, (4, 3)), zorder=1)
-    ax2.text(26, np.log(B / 26) + 0.1, r"$\ln(b/r)$", fontsize=11, color=INK2, ha="left", va="bottom")
+        ax1.plot(r / milli, 2 * np.pi * sig2 * rho[k], color=colors[k], label=k)
+        ax2.plot(r / milli, g[k], color=colors[k], label=k)
+    rr = np.linspace(6 * milli, B, 400)
+    r_text = 26 * milli
+    ax2.plot(rr / milli, np.log(B / rr), color=INK2, lw=1.1, ls=(0, (4, 3)), zorder=1)
+    ax2.text(r_text / milli, np.log(B / r_text) + 0.1, r"$\ln(b/r)$", fontsize=11, color=INK2, ha="left", va="bottom")
 
     ax1.set_ylabel(r"$2\pi\sigma_x^2\rho_\perp(r)$")
     ax1.set_ylim(0, 1.05)
@@ -149,7 +151,7 @@ def profiles():
     ax2.set_ylabel("$g(r)$")
     ax2.set_xlabel("$r$ (mm)")
     ax2.set_ylim(0, 2.4)
-    ax2.set_xlim(0, B)
+    ax2.set_xlim(0, B / milli)
     for ax, s in [(ax1, "(a)"), (ax2, "(b)")]:
         ax.text(0.985, 0.97, s, transform=ax.transAxes, ha="right", va="top", fontsize=11, color=INK)
     save(fig, "g_profiles.svg")

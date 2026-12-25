@@ -11,9 +11,10 @@ Run from the repository root:
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.constants import degree, inch
 from scipy.optimize import brentq
 
-from figstyle import BLUE, COPPER, INK, INK2, SEQUENTIAL, save, schematic, use
+from figstyle import BLUE, COPPER, INK, INK2, SEQUENTIAL, WIDTH, figsize, save, schematic, use
 
 FS = 13  # schematic label size, pt
 THIN = 0.8  # construction line width, pt
@@ -31,20 +32,19 @@ def G(phi, ps):
 
 def separatrix():
     """w / w_b(0) on the separatrix, below transition: y^2 = [G(phi_u) - G(phi)] / 2."""
-    fig, ax = plt.subplots(figsize=(5.0, 3.3))
-    degs = (0, 15, 30, 45)
-    colors = [SEQUENTIAL(x) for x in np.linspace(1.0, 0.45, len(degs))]
-    for d, col in zip(degs, colors):
-        ps = np.deg2rad(d)
+    fig, ax = plt.subplots(figsize=figsize(WIDTH, 3.3 * inch))
+    phis = np.array((0, 15, 30, 45)) * degree
+    colors = [SEQUENTIAL(x) for x in np.linspace(1.0, 0.45, len(phis))]
+    for ps, col in zip(phis, colors):
         pu = np.pi - 2 * ps
-        pmin = -np.pi if d == 0 else brentq(lambda p: G(p, ps) - G(pu, ps), -np.pi, -1e-9)
+        pmin = -np.pi if ps == 0 else brentq(lambda p: G(p, ps) - G(pu, ps), -np.pi, -1e-9)
         phi = np.linspace(pmin, pu, 1201)
         y = np.sqrt(np.clip(G(pu, ps) - G(phi, ps), 0, None) / 2)
-        lab = (r"$\varphi_s = $" if d == 0 else "") + f"{d}\N{DEGREE SIGN}"
+        lab = (r"$\varphi_s = $" if ps == 0 else "") + f"{ps / degree:.0f}\N{DEGREE SIGN}"
         ax.plot(phi, y, color=col, label=lab)
         ax.plot(phi, -y, color=col)
         ax.plot(pu, 0, "o", ms=5.5, mfc="white", mec=col, mew=1.3, zorder=4)
-        if d:
+        if ps:
             ax.plot(pmin, 0, "o", ms=3.2, color=col, zorder=4)
     ax.plot(0, 0, "o", ms=5.5, color=INK, zorder=5)
     ax.set_xlim(-np.pi - 0.15, np.pi + 0.15)
@@ -74,7 +74,7 @@ def sc_voltage():
     para = np.where(inside, 3 / (4 * half) * (1 - x**2 / half**2), 0)
     dpara = np.where(inside, -3 / (2 * half**3) * x, 0)
 
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(5.0, 4.0), sharex=True, height_ratios=(1, 1.5))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=figsize(WIDTH, 4.0 * inch), sharex=True, height_ratios=(1, 1.5))
     a1.fill_between(x, gauss, color=COPPER, alpha=0.12, lw=0)
     a1.plot(x, gauss, color=COPPER, label="Gaussian")
     a1.plot(x, para, color=BLUE, label="parabolic")
@@ -179,7 +179,7 @@ def twiss_ellipse():
     ax.set_xlim(-U, U)
     ax.set_ylim(-V, V)
     save(fig, "notes_twiss_ellipse.svg")
-    return dict(psi=np.rad2deg(psi), a=a, b=b, eps2=eps2)
+    return dict(psi=psi / degree, a=a, b=b, eps2=eps2)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from scipy.constants import inch
 
 # site palette (src/layouts/Base.astro)
 INK = "#1d1915"
@@ -37,14 +38,25 @@ SEQUENTIAL = LinearSegmentedColormap.from_list("paper_copper", [PAPER, COPPER, "
 
 ASSETS = Path(__file__).resolve().parents[1] / "public" / "assets"
 
-WIDTH = 5.0  # in; shown at 335 px on a phone and at most 36 rem on desktop, so 11 pt text is ~10-18 px
+WIDTH = 5 * inch  # shown at 335 px on a phone and at most 36 rem on desktop, so 11 pt text is ~10-18 px
+# Lengths are SI; font sizes, line widths and marker sizes are in pt, the unit Matplotlib takes for them.
+
+
+def inches(x):
+    """Length x in m expressed in inches, rounded to 1e-9 in, the unit of Matplotlib figure sizes."""
+    return round(x / inch, 9)
+
+
+def figsize(w, h):
+    """Matplotlib figure size from a width and height in m."""
+    return (inches(w), inches(h))
 
 
 def use():
     """Apply the house style to matplotlib."""
     mpl.rcParams.update(
         {
-            "figure.figsize": (WIDTH, 0.62 * WIDTH),
+            "figure.figsize": figsize(WIDTH, 0.62 * WIDTH),
             "figure.facecolor": "white",
             "figure.constrained_layout.use": True,
             "savefig.format": "svg",
@@ -91,8 +103,9 @@ def use():
 
 
 def schematic(width=WIDTH, aspect=0.5):
-    """Blank axes for a geometric diagram: equal aspect, no axes or grid."""
-    fig, ax = plt.subplots(figsize=(width, aspect * width))
+    """Blank axes for a geometric diagram: equal aspect, no axes or grid; width in m."""
+    w = inches(width)
+    fig, ax = plt.subplots(figsize=(w, aspect * w))
     ax.set_aspect("equal")
     ax.axis("off")
     return fig, ax

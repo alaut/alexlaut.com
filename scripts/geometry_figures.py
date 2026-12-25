@@ -12,9 +12,10 @@ figures stay consistent with the math. Run from the repository root:
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.constants import inch
 from scipy.special import gammaln
 
-from figstyle import BLUE, COPPER, INK, INK2, OLIVE, SEQUENTIAL, save, schematic, use
+from figstyle import BLUE, COPPER, INK, INK2, OLIVE, SEQUENTIAL, figsize, save, schematic, use
 
 FS = 13  # label size, pt
 THIN = 0.8  # construction line width, pt
@@ -113,7 +114,7 @@ def fig_ring():
     p = ring(N, 1.0, RHO)
     a, gam, beta, h, k, rho = p["a"], p["gam"], p["beta"], p["h"], p["k"], p["rho"]
     rot = -np.pi / 2 - gam / 2  # bottom drift horizontal
-    fig, ax = schematic(4.3, 1.0)
+    fig, ax = schematic(4.3 * inch, 1.0)
 
     phi = np.linspace(0, 2 * np.pi, 3001)
     ax.plot(*polar(radius(phi, p), phi + rot), color=COPPER, lw=ORBIT, zorder=4)
@@ -180,7 +181,7 @@ def fig_corner():
     Q = np.array([h - rho, L / 2])
     ub = np.array([np.cos(a / 2), np.sin(a / 2)])  # bisector OV
     T2 = 2 * (T @ ub) * ub - T  # mirror image of T about OV
-    fig, ax = schematic(4.5, 0.8)
+    fig, ax = schematic(4.5 * inch, 0.8)
 
     # beam path: drift M->T, bend T->T', start of the next drift
     seg(ax, M, T, color=COPPER, lw=ORBIT, z=4)
@@ -233,7 +234,7 @@ def fig_polar():
     p = ring(N, 1.0, RHO)
     a, gam, beta, h, k, rho, g = (p[x] for x in ("a", "gam", "beta", "h", "k", "rho", "g"))
     O = np.zeros(2)
-    fig, ax = schematic(4.4, 0.95)
+    fig, ax = schematic(4.4 * inch, 0.95)
 
     psi = np.linspace(-0.1, a + 0.1, 800)
     ax.plot(*polar(radius(psi, p), psi), color=COPPER, lw=ORBIT, zorder=4)
@@ -284,7 +285,7 @@ def fig_polar():
 
 def fig_family():
     """Fig. 4: rings of equal circumference, n = 5, rho/R from 0 to 1."""
-    fig, ax = schematic(4.0, 1.0)
+    fig, ax = schematic(4.0 * inch, 1.0)
     phi = np.linspace(0, 2 * np.pi, 3001)
     fr = (0.0, 0.25, 0.5, 0.75, 1.0)
     cols = [SEQUENTIAL(x) for x in (0.95, 0.75, 0.55, 0.38)] + [BLUE]
@@ -318,7 +319,7 @@ def curve_axes(ax, a, b):
 def fig_oval():
     a, b = 3.0, 2.0
     th = np.linspace(0, 2 * np.pi, 1201)
-    fig, ax = schematic(4.4, 0.75)
+    fig, ax = schematic(4.4 * inch, 0.75)
     curve_axes(ax, a, b)
     kas = (0.0, 1 / 3, 2 / 3, 1.0)
     cols = [INK2, SEQUENTIAL(0.45), SEQUENTIAL(0.7), SEQUENTIAL(0.95)]
@@ -341,7 +342,7 @@ def fig_oval():
 def fig_superellipse():
     a, b = 3.0, 2.0
     th = np.linspace(0, 2 * np.pi, 4001)
-    fig, ax = schematic(4.4, 0.75)
+    fig, ax = schematic(4.4 * inch, 0.75)
     curve_axes(ax, a, b)
     ns = (2 / 3, 1, 2, 4, 16)
     labs = ("$n=2/3$", "$n=1$", "$n=2$", "$n=4$", "$n=16$")
@@ -374,7 +375,7 @@ def binomial(x, m, sigma=1.0):
 
 
 def fig_binomial():
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(4.4, 4.6), sharex=True)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=figsize(4.4 * inch, 4.6 * inch), sharex=True)
     ms = (0, 1, 2, 5)
     cols = [BLUE, OLIVE, SEQUENTIAL(0.6), SEQUENTIAL(0.95)]
     for m, c in zip(ms, cols):
